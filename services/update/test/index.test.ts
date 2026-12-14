@@ -60,7 +60,7 @@ test("returns a retryable 503 when D1 rejects a lookup", async () => {
     EVENTS: { send: () => Promise.resolve() },
   } as unknown as Env
   const response = await worker.fetch(
-    new Request("https://opencode.ai/update/api/latest/desktop/opencode/opencode-desktop-win-x64.exe"),
+    new Request("https://opencode.ai/update/api/latest/desktop/opencode/mcode-desktop-win-x64.exe"),
     env,
     { waitUntil: () => {} },
   )
@@ -221,8 +221,8 @@ test("answers HEAD lookups like GET", async () => {
     )
     .run(
       JSON.stringify({
-        files: { "opencode-desktop-win-x64.exe": { url: "https://example.com/opencode-desktop-win-x64.exe" } },
-        manifests: { "desktop.yml": { path: "opencode-desktop-win-x64.exe" } },
+        files: { "mcode-desktop-win-x64.exe": { url: "https://example.com/mcode-desktop-win-x64.exe" } },
+        manifests: { "desktop.yml": { path: "mcode-desktop-win-x64.exe" } },
       }),
     )
   const send = (method: string, pathname: string) =>
@@ -230,15 +230,15 @@ test("answers HEAD lookups like GET", async () => {
       waitUntil: () => {},
     })
 
-  for (const pathname of ["/opencode-desktop-win-x64.exe", "/latest.yml", "", "/missing.dmg"]) {
+  for (const pathname of ["/mcode-desktop-win-x64.exe", "/latest.yml", "", "/missing.dmg"]) {
     const [get, head] = await Promise.all([send("GET", pathname), send("HEAD", pathname)])
     expect(head.status).toBe(get.status)
     expect(head.headers.get("Location")).toBe(get.headers.get("Location"))
     expect(head.headers.get("Content-Type")).toBe(get.headers.get("Content-Type"))
   }
-  const file = await send("HEAD", "/opencode-desktop-win-x64.exe")
+  const file = await send("HEAD", "/mcode-desktop-win-x64.exe")
   expect(file.status).toBe(302)
-  expect(file.headers.get("Location")).toBe("https://example.com/opencode-desktop-win-x64.exe")
+  expect(file.headers.get("Location")).toBe("https://example.com/mcode-desktop-win-x64.exe")
 })
 
 test.each([

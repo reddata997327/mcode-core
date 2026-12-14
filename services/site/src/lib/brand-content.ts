@@ -5,36 +5,36 @@ import { absoluteUrl, blocks, link, type MarkdownContext } from "~/lib/markdown"
 import { brandAssets, mediaUrl } from "~/lib/media"
 // Brand files at stable public URLs (public/brand/files), so links in /brand.md and the page never
 // change between builds. The sources stay in src/asset/brand.
-const logoLightPng = "/brand/files/opencode-logo-light.png"
-const logoDarkPng = "/brand/files/opencode-logo-dark.png"
-const logoLightSquarePng = "/brand/files/opencode-logo-light-square.png"
-const logoDarkSquarePng = "/brand/files/opencode-logo-dark-square.png"
-const wordmarkLightPng = "/brand/files/opencode-wordmark-light.png"
-const wordmarkDarkPng = "/brand/files/opencode-wordmark-dark.png"
-const wordmarkSimpleLightPng = "/brand/files/opencode-wordmark-simple-light.png"
-const wordmarkSimpleDarkPng = "/brand/files/opencode-wordmark-simple-dark.png"
-const logoLightSvg = "/brand/files/opencode-logo-light.svg"
-const logoDarkSvg = "/brand/files/opencode-logo-dark.svg"
-const logoLightSquareSvg = "/brand/files/opencode-logo-light-square.svg"
-const logoDarkSquareSvg = "/brand/files/opencode-logo-dark-square.svg"
-const wordmarkLightSvg = "/brand/files/opencode-wordmark-light.svg"
-const wordmarkDarkSvg = "/brand/files/opencode-wordmark-dark.svg"
-const wordmarkSimpleLightSvg = "/brand/files/opencode-wordmark-simple-light.svg"
-const wordmarkSimpleDarkSvg = "/brand/files/opencode-wordmark-simple-dark.svg"
-const logoTransparentLightPng = "/brand/files/opencode-logo-transparent-light.png"
-const logoTransparentDarkPng = "/brand/files/opencode-logo-transparent-dark.png"
-const wordmarkTransparentLightPng = "/brand/files/opencode-wordmark-transparent-light.png"
-const wordmarkTransparentDarkPng = "/brand/files/opencode-wordmark-transparent-dark.png"
-const wordmarkSolidLightPng = "/brand/files/opencode-wordmark-solid-light.png"
-const wordmarkSolidDarkPng = "/brand/files/opencode-wordmark-solid-dark.png"
-const logoTransparentLightSvg = "/brand/files/opencode-logo-transparent-light.svg"
-const logoTransparentDarkSvg = "/brand/files/opencode-logo-transparent-dark.svg"
-const wordmarkTransparentLightSvg = "/brand/files/opencode-wordmark-transparent-light.svg"
-const wordmarkTransparentDarkSvg = "/brand/files/opencode-wordmark-transparent-dark.svg"
-const wordmarkSolidLightSvg = "/brand/files/opencode-wordmark-solid-light.svg"
-const wordmarkSolidDarkSvg = "/brand/files/opencode-wordmark-solid-dark.svg"
-const avatarDark1024Png = "/brand/files/opencode-avatar-dark-1024.png"
-const avatarLight1024Png = "/brand/files/opencode-avatar-light-1024.png"
+const logoLightPng = "/brand/files/mcode-logo-light.png"
+const logoDarkPng = "/brand/files/mcode-logo-dark.png"
+const logoLightSquarePng = "/brand/files/mcode-logo-light-square.png"
+const logoDarkSquarePng = "/brand/files/mcode-logo-dark-square.png"
+const wordmarkLightPng = "/brand/files/mcode-wordmark-light.png"
+const wordmarkDarkPng = "/brand/files/mcode-wordmark-dark.png"
+const wordmarkSimpleLightPng = "/brand/files/mcode-wordmark-simple-light.png"
+const wordmarkSimpleDarkPng = "/brand/files/mcode-wordmark-simple-dark.png"
+const logoLightSvg = "/brand/files/mcode-logo-light.svg"
+const logoDarkSvg = "/brand/files/mcode-logo-dark.svg"
+const logoLightSquareSvg = "/brand/files/mcode-logo-light-square.svg"
+const logoDarkSquareSvg = "/brand/files/mcode-logo-dark-square.svg"
+const wordmarkLightSvg = "/brand/files/mcode-wordmark-light.svg"
+const wordmarkDarkSvg = "/brand/files/mcode-wordmark-dark.svg"
+const wordmarkSimpleLightSvg = "/brand/files/mcode-wordmark-simple-light.svg"
+const wordmarkSimpleDarkSvg = "/brand/files/mcode-wordmark-simple-dark.svg"
+const logoTransparentLightPng = "/brand/files/mcode-logo-transparent-light.png"
+const logoTransparentDarkPng = "/brand/files/mcode-logo-transparent-dark.png"
+const wordmarkTransparentLightPng = "/brand/files/mcode-wordmark-transparent-light.png"
+const wordmarkTransparentDarkPng = "/brand/files/mcode-wordmark-transparent-dark.png"
+const wordmarkSolidLightPng = "/brand/files/mcode-wordmark-solid-light.png"
+const wordmarkSolidDarkPng = "/brand/files/mcode-wordmark-solid-dark.png"
+const logoTransparentLightSvg = "/brand/files/mcode-logo-transparent-light.svg"
+const logoTransparentDarkSvg = "/brand/files/mcode-logo-transparent-dark.svg"
+const wordmarkTransparentLightSvg = "/brand/files/mcode-wordmark-transparent-light.svg"
+const wordmarkTransparentDarkSvg = "/brand/files/mcode-wordmark-transparent-dark.svg"
+const wordmarkSolidLightSvg = "/brand/files/mcode-wordmark-solid-light.svg"
+const wordmarkSolidDarkSvg = "/brand/files/mcode-wordmark-solid-dark.svg"
+const avatarDark1024Png = "/brand/files/mcode-avatar-dark-1024.png"
+const avatarLight1024Png = "/brand/files/mcode-avatar-light-1024.png"
 
 /** The brand page copy, shared by the page and its Markdown version. */
 export function brandContent(t: Translate) {
@@ -63,18 +63,18 @@ export function brandContent(t: Translate) {
         body: "The logo on its own, for app icons, avatars and other small spaces. The square versions add padding for places that crop to a square.",
         kind: "logo",
         assets: [
-          { name: "Light", file: "opencode-logo-light", tone: "light", png: logoLightPng, svg: logoLightSvg },
-          { name: "Dark", file: "opencode-logo-dark", tone: "dark", png: logoDarkPng, svg: logoDarkSvg },
+          { name: "Light", file: "mcode-logo-light", tone: "light", png: logoLightPng, svg: logoLightSvg },
+          { name: "Dark", file: "mcode-logo-dark", tone: "dark", png: logoDarkPng, svg: logoDarkSvg },
           {
             name: "Square, light",
-            file: "opencode-logo-light-square",
+            file: "mcode-logo-light-square",
             tone: "light",
             png: logoLightSquarePng,
             svg: logoLightSquareSvg,
           },
           {
             name: "Square, dark",
-            file: "opencode-logo-dark-square",
+            file: "mcode-logo-dark-square",
             tone: "dark",
             png: logoDarkSquarePng,
             svg: logoDarkSquareSvg,
@@ -88,12 +88,12 @@ export function brandContent(t: Translate) {
         assets: [
           {
             name: "Light",
-            file: "opencode-wordmark-light",
+            file: "mcode-wordmark-light",
             tone: "light",
             png: wordmarkLightPng,
             svg: wordmarkLightSvg,
           },
-          { name: "Dark", file: "opencode-wordmark-dark", tone: "dark", png: wordmarkDarkPng, svg: wordmarkDarkSvg },
+          { name: "Dark", file: "mcode-wordmark-dark", tone: "dark", png: wordmarkDarkPng, svg: wordmarkDarkSvg },
         ],
       },
       {
@@ -103,14 +103,14 @@ export function brandContent(t: Translate) {
         assets: [
           {
             name: "Light",
-            file: "opencode-wordmark-simple-light",
+            file: "mcode-wordmark-simple-light",
             tone: "light",
             png: wordmarkSimpleLightPng,
             svg: wordmarkSimpleLightSvg,
           },
           {
             name: "Dark",
-            file: "opencode-wordmark-simple-dark",
+            file: "mcode-wordmark-simple-dark",
             tone: "dark",
             png: wordmarkSimpleDarkPng,
             svg: wordmarkSimpleDarkSvg,
@@ -125,14 +125,14 @@ export function brandContent(t: Translate) {
         {
           name: "Dark",
           tone: "light",
-          file: "opencode-avatar-dark",
+          file: "mcode-avatar-dark",
           png: avatarDark1024Png,
           kind: "avatar",
         },
         {
           name: "Light",
           tone: "dark",
-          file: "opencode-avatar-light",
+          file: "mcode-avatar-light",
           png: avatarLight1024Png,
           kind: "avatar",
         },
@@ -178,11 +178,11 @@ export function brandContent(t: Translate) {
                 tile(
                   "Dark",
                   "light",
-                  "opencode-logo-transparent-light",
+                  "mcode-logo-transparent-light",
                   logoTransparentLightPng,
                   logoTransparentLightSvg,
                 ),
-                tile("Light", "dark", "opencode-logo-transparent-dark", logoTransparentDarkPng, logoTransparentDarkSvg),
+                tile("Light", "dark", "mcode-logo-transparent-dark", logoTransparentDarkPng, logoTransparentDarkSvg),
               ],
             },
             {
@@ -191,14 +191,14 @@ export function brandContent(t: Translate) {
                 tile(
                   "Dark",
                   "light",
-                  "opencode-wordmark-transparent-light",
+                  "mcode-wordmark-transparent-light",
                   wordmarkTransparentLightPng,
                   wordmarkTransparentLightSvg,
                 ),
                 tile(
                   "Light",
                   "dark",
-                  "opencode-wordmark-transparent-dark",
+                  "mcode-wordmark-transparent-dark",
                   wordmarkTransparentDarkPng,
                   wordmarkTransparentDarkSvg,
                 ),
@@ -214,8 +214,8 @@ export function brandContent(t: Translate) {
             {
               title: "Wordmark",
               tiles: [
-                tile("Dark", "light", "opencode-wordmark-solid-light", wordmarkSolidLightPng, wordmarkSolidLightSvg),
-                tile("Light", "dark", "opencode-wordmark-solid-dark", wordmarkSolidDarkPng, wordmarkSolidDarkSvg),
+                tile("Dark", "light", "mcode-wordmark-solid-light", wordmarkSolidLightPng, wordmarkSolidLightSvg),
+                tile("Light", "dark", "mcode-wordmark-solid-dark", wordmarkSolidDarkPng, wordmarkSolidDarkSvg),
               ],
             },
           ],
@@ -330,7 +330,7 @@ export function brandContent(t: Translate) {
       },
       lockup: {
         title: "Partner lockup",
-        body: "Put the OpenCode logo and the partner logo side by side, with a × between them. Leave 3 strokes of space on each side of the ×, size the partner logo to look as tall as the OpenCode logo, and keep clear space around the whole lockup.",
+        body: "Put the MCode logo and the partner logo side by side, with a × between them. Leave 3 strokes of space on each side of the ×, size the partner logo to look as tall as the MCode logo, and keep clear space around the whole lockup.",
         partners: [{ name: "GitHub", tones: ["light", "dark"] }],
       },
       naming: {
@@ -342,7 +342,7 @@ export function brandContent(t: Translate) {
     },
     trademarks: {
       title: "Trademarks",
-      body: "OpenCode and the OpenCode logo are trademarks of Anomaly. Do not use them to suggest that Anomaly endorses or sponsors you, in your product or company name, or on merchandise without permission.",
+      body: "OpenCode and the MCode logo are trademarks of Anomaly. Do not use them to suggest that Anomaly endorses or sponsors you, in your product or company name, or on merchandise without permission.",
       contact: { before: "For questions, email ", email: pressEmail, after: "." },
     },
   }

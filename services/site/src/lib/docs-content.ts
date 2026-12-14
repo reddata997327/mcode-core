@@ -93,36 +93,36 @@ export const desktopDownloads: DownloadGroup[] = [
   {
     platform: "macOS",
     links: [
-      ["Apple silicon", `${update}/desktop/opencode/opencode-desktop-mac-arm64.dmg`],
-      ["Intel", `${update}/desktop/opencode/opencode-desktop-mac-x64.dmg`],
+      ["Apple silicon", `${update}/desktop/opencode/mcode-desktop-mac-arm64.dmg`],
+      ["Intel", `${update}/desktop/opencode/mcode-desktop-mac-x64.dmg`],
     ],
   },
   {
     platform: "Windows",
     links: [
-      ["x64", `${update}/desktop/opencode/opencode-desktop-win-x64.exe`],
-      ["ARM64", `${update}/desktop/opencode/opencode-desktop-win-arm64.exe`],
+      ["x64", `${update}/desktop/opencode/mcode-desktop-win-x64.exe`],
+      ["ARM64", `${update}/desktop/opencode/mcode-desktop-win-arm64.exe`],
     ],
   },
   {
     platform: "Linux (.deb)",
     links: [
-      ["x64", `${update}/desktop/opencode/opencode-desktop-linux-amd64.deb`],
-      ["ARM64", `${update}/desktop/opencode/opencode-desktop-linux-arm64.deb`],
+      ["x64", `${update}/desktop/opencode/mcode-desktop-linux-amd64.deb`],
+      ["ARM64", `${update}/desktop/opencode/mcode-desktop-linux-arm64.deb`],
     ],
   },
   {
     platform: "Linux (.rpm)",
     links: [
-      ["x64", `${update}/desktop/opencode/opencode-desktop-linux-x86_64.rpm`],
-      ["ARM64", `${update}/desktop/opencode/opencode-desktop-linux-aarch64.rpm`],
+      ["x64", `${update}/desktop/opencode/mcode-desktop-linux-x86_64.rpm`],
+      ["ARM64", `${update}/desktop/opencode/mcode-desktop-linux-aarch64.rpm`],
     ],
   },
   {
     platform: "Linux (AppImage)",
     links: [
-      ["x64", `${update}/desktop/opencode/opencode-desktop-linux-x86_64.AppImage`],
-      ["ARM64", `${update}/desktop/opencode/opencode-desktop-linux-arm64.AppImage`],
+      ["x64", `${update}/desktop/opencode/mcode-desktop-linux-x86_64.AppImage`],
+      ["ARM64", `${update}/desktop/opencode/mcode-desktop-linux-arm64.AppImage`],
     ],
   },
 ]

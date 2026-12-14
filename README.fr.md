@@ -68,14 +68,14 @@ OpenCode est aussi disponible en application de bureau. Téléchargez-la depuis 
 
 | Plateforme            | Téléchargement                     |
 | --------------------- | ---------------------------------- |
-| macOS (Apple Silicon) | `opencode-desktop-mac-arm64.dmg`   |
-| macOS (Intel)         | `opencode-desktop-mac-x64.dmg`     |
-| Windows               | `opencode-desktop-win-x64.exe`     |
+| macOS (Apple Silicon) | `mcode-desktop-mac-arm64.dmg`   |
+| macOS (Intel)         | `mcode-desktop-mac-x64.dmg`     |
+| Windows               | `mcode-desktop-win-x64.exe`     |
 | Linux                 | `.deb`, `.rpm`, ou AppImage        |
 
 ```bash
 # macOS (Homebrew)
-brew install --cask opencode-desktop
+brew install --cask mcode-desktop
 ```
 
 #### Répertoire d'installation
@@ -107,7 +107,7 @@ Si vous souhaitez contribuer à OpenCode, lisez nos [docs de contribution](./CON
 
 ### Construire avec OpenCode
 
-Si vous travaillez sur un projet lié à OpenCode et que vous utilisez "opencode" dans le nom du projet (par exemple, "opencode-dashboard" ou "opencode-mobile"), ajoutez une note dans votre README pour préciser qu'il n'est pas construit par l'équipe OpenCode et qu'il n'est pas affilié à nous.
+Si vous travaillez sur un projet lié à OpenCode et que vous utilisez "opencode" dans le nom du projet (par exemple, "opencode-dashboard" ou "mcode-mobile"), ajoutez une note dans votre README pour préciser qu'il n'est pas construit par l'équipe OpenCode et qu'il n'est pas affilié à nous.
 
 ---
 

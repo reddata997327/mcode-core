@@ -16,7 +16,7 @@ export const dict = {
   "footer.discord": "Discord",
   "footer.x": "X",
   "footer.wordmark.name": "OpenCode",
-  "footer.wordmark.letters": "Slova OpenCode logotipa",
+  "footer.wordmark.letters": "Slova MCode logotipa",
   "footer.wordmark.roleLetter": "pomično slovo",
   "footer.wordmark.instructions":
     "Povucite slovo da ga pomjerite. Na tastaturi pritisnite razmaknicu da podignete slovo, strelice da ga pomjerite i razmaknicu da ga spustite, ili Alt i strelicu da ga odmah pomjerite.",

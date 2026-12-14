@@ -22,7 +22,7 @@ const appPlugin = (await import("@opencode/app/vite")).default
 const initialGraph = new Set<string>()
 
 const initialChunk: Plugin = {
-  name: "opencode-desktop:initial-chunk",
+  name: "mcode-desktop:initial-chunk",
   renderStart() {
     const entries = [...this.getModuleIds()].filter((id) => this.getModuleInfo(id)?.isEntry)
     initialGraph.clear()

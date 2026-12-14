@@ -33,8 +33,8 @@ import type { PatternParams } from "~/lib/legal/pattern"
 
 export type LegalPrintStyle = (typeof legalPrintStyles)[number]
 
-const wordmark = "/brand/files/opencode-wordmark-light.svg"
-const logo = "/brand/files/opencode-logo-light.svg"
+const wordmark = "/brand/files/mcode-wordmark-light.svg"
+const logo = "/brand/files/mcode-logo-light.svg"
 const entity = "Anomaly Innovations, Inc."
 const address = ["2443 Fillmore St #380-6343", "San Francisco, CA 94115", "United States"]
 const contact = "help@anoma.ly"
@@ -579,7 +579,7 @@ function Colophon(props: {
           </div>
           <div>
             <dt>Type</dt>
-            <dd>Inter and OpenMono. Marks: the OpenCode logo, wordmark and font.</dd>
+            <dd>Inter and OpenMono. Marks: the MCode logo, wordmark and font.</dd>
           </div>
         </dl>
       </div>

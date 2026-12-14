@@ -52,7 +52,7 @@
 
     /* No backing behind the logo: over a dark or light surface it takes that scheme's artwork
        instead (surface.ts, github-link.css). That artwork is the brand's transparent logo
-       (public/brand/files/opencode-logo-transparent-*.svg): the ink at 20% (light) or 28% (dark)
+       (public/brand/files/mcode-logo-transparent-*.svg): the ink at 20% (light) or 28% (dark)
        for the inner square and 70% / 72% for the open letters, so they tint with what is behind.
        grey-ok: the brand's logo artwork */
     [data-slot="logo"] {

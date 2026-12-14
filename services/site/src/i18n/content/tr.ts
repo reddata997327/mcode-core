@@ -706,7 +706,7 @@ export const content = {
       },
       lockup: {
         title: "Ortak logo",
-        body: "OpenCode ile iş ortağının logosunu, aralarına × işareti koyarak yan yana yerleştirin. İşaretin her iki tarafında 3 çizgi boşluk bırakın. İş ortağının logosunu OpenCode logosuyla aynı yükseklikte görünecek şekilde boyutlandırın ve tüm düzenin çevresinde boşluk bırakın.",
+        body: "OpenCode ile iş ortağının logosunu, aralarına × işareti koyarak yan yana yerleştirin. İşaretin her iki tarafında 3 çizgi boşluk bırakın. İş ortağının logosunu MCode logosuyla aynı yükseklikte görünecek şekilde boyutlandırın ve tüm düzenin çevresinde boşluk bırakın.",
         partners: {
           github: {
             name: "GitHub",
@@ -721,7 +721,7 @@ export const content = {
     },
     trademarks: {
       title: "Markalar",
-      body: "OpenCode ve OpenCode logosu Anomaly'nin ticari markalarıdır. Bunları Anomaly'nin sizi desteklediğini ya da sponsorluğunu yaptığını ima edecek şekilde, ürün ya da şirket adınızda ya da izinsiz ürünlerde kullanmayın.",
+      body: "OpenCode ve MCode logosu Anomaly'nin ticari markalarıdır. Bunları Anomaly'nin sizi desteklediğini ya da sponsorluğunu yaptığını ima edecek şekilde, ürün ya da şirket adınızda ya da izinsiz ürünlerde kullanmayın.",
       contact: {
         before: "Sorularınız için ",
         after: " adresine yazın.",
@@ -1024,7 +1024,7 @@ export const content = {
     brand: {
       title: "Marka",
       before:
-        "OpenCode logolarını ve yazı logolarını tek bir ZIP dosyasında indirin. Tek tek dosyalar, varyantlar ve kullanım kuralları için ",
+        "MCode logolarını ve yazı logolarını tek bir ZIP dosyasında indirin. Tek tek dosyalar, varyantlar ve kullanım kuralları için ",
       link: {
         text: "Marka",
       },

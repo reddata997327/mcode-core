@@ -1266,7 +1266,7 @@ const partnerMarks: Record<string, { path: string; size: number }> = {
 }
 
 /**
- * The OpenCode logo at 32 × 40px (an 8px stroke), a 12px ×, and a partner's logo, with 3 strokes (24px)
+ * The MCode logo at 32 × 40px (an 8px stroke), a 12px ×, and a partner's logo, with 3 strokes (24px)
  * on each side of the ×.
  */
 function PartnerLockup(props: { partner: string }) {
@@ -1315,7 +1315,7 @@ function DownloadIcon() {
 const markInner = "M180 240H60V120H180V240Z"
 const markOuter = "M180 60H60V240H180V60ZM240 300H0V0H240V300Z"
 
-// The wordmark letters from opencode-wordmark-light.svg: [inner shade, outer shape]. The first four spell "open".
+// The wordmark letters from mcode-wordmark-light.svg: [inner shade, outer shape]. The first four spell "open".
 const letters = [
   [
     "M49.2346 82.1433H16.4141V49.2861H49.2346V82.1433Z",

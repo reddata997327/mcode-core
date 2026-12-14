@@ -205,7 +205,7 @@ export function pressContent(t: Translate, route: (path: string) => string) {
     brand: {
       title: "Brand",
       before:
-        "Download the OpenCode logos and wordmarks in one ZIP file. For individual files, variants and usage rules, go to the ",
+        "Download the MCode logos and wordmarks in one ZIP file. For individual files, variants and usage rules, go to the ",
       link: { text: "Brand page", href: route("/brand") },
       after: ".",
       usage:

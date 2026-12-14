@@ -39,5 +39,5 @@ export const sdkInstalls = [
   { id: "bun", command: "bun add @opencode/sdk" },
 ] as const
 
-/** The desktop app's Homebrew cask (opencode-desktop = 2.2.5). */
-export const desktopInstall = { id: "cask", command: "brew install --cask opencode-desktop" }
+/** The desktop app's Homebrew cask (mcode-desktop = 2.2.5). */
+export const desktopInstall = { id: "cask", command: "brew install --cask mcode-desktop" }
