@@ -153,7 +153,7 @@
             ],
             "patterns": [
               {
-                "regex": "^@opencode/(app|desktop)(/|$)",
+                "regex": "^@mcode/(app|desktop)(/|$)",
                 "message": "GUI plugins never import the app or desktop packages. Use the SDK."
               },
               {
@@ -181,11 +181,11 @@
           {
             "patterns": [
               {
-                "regex": "^@opencode/(app|desktop)(/|$)",
+                "regex": "^@mcode/(app|desktop)(/|$)",
                 "message": "The GUI SDK never imports the app or desktop packages; the hosts implement it."
               },
               {
-                "regex": "^@opencode/gui-plugins(/|$)",
+                "regex": "^@mcode/gui-plugins(/|$)",
                 "message": "The GUI SDK never imports the built-in plugins; they import the SDK."
               },
               {

@@ -5,7 +5,7 @@ import { desktopInstall, docsInstalls, installs, sdkInstalls } from "../src/lib/
 
 // The site shows OpenCode 2. These names install OpenCode 1 (see src/lib/install-commands.ts):
 // the opencode-ai npm package, the unversioned install script, the tap's opencode formula and the
-// opencode-bin AUR package. Scoped @opencode-ai/... packages are code samples, not installs.
+// opencode-bin AUR package. Scoped @mcode/... packages are code samples, not installs.
 const v1 = [
   { name: "the opencode-ai npm package", pattern: /(?<![@\w/-])opencode-ai(?![\w/-])/ },
   { name: "the OpenCode 1 install script", pattern: /opencode\.ai\/install\b/ },
@@ -46,8 +46,8 @@ describe("install commands", () => {
     commands.forEach((command) => v1.forEach((item) => expect(command).not.toMatch(item.pattern)))
     expect(installs.map((item) => item.command)).toEqual([
       "curl -fsSL https://opencode.ai/v2/install | bash",
-      "npm install -g @opencode/cli",
-      "bun install -g --trust @opencode/cli",
+      "npm install -g @mcode/cli",
+      "bun install -g --trust @mcode/cli",
       "brew install anomalyco/tap/opencode-v2",
       "paru -S opencode-beta",
     ])

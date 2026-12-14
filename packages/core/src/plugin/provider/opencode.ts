@@ -1,7 +1,7 @@
 import { Clock, Duration, Effect, Equal, FiberHandle, Option, Random, Schema, Scope, Semaphore, Stream } from "effect"
-import type { IntegrationOAuthMethodRegistration } from "@opencode/plugin/effect/integration"
-import { define } from "@opencode/plugin/effect/plugin"
-import type { SessionHttpResponse } from "@opencode/plugin/effect/session"
+import type { IntegrationOAuthMethodRegistration } from "@mcode/plugin/effect/integration"
+import { define } from "@mcode/plugin/effect/plugin"
+import type { SessionHttpResponse } from "@mcode/plugin/effect/session"
 import {
   FetchHttpClient,
   HttpBody,

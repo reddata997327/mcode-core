@@ -1,14 +1,14 @@
 import { expect } from "bun:test"
 import { NodeHttpServer } from "@effect/platform-node"
 import { NodeWS } from "@effect/platform-node-shared"
-import { Environment } from "@opencode/core/environment/index"
-import { Frames } from "@opencode/core/machine/frames"
-import { Identity } from "@opencode/core/machine/identity"
-import { Join } from "@opencode/core/machine/join"
-import { Link } from "@opencode/core/machine/link"
-import { Machines } from "@opencode/core/machine/machines"
-import { MACHINE_LINK_PATH } from "@opencode/protocol/groups/machine"
-import { Global } from "@opencode/util/global"
+import { Environment } from "@mcode/core/environment/index"
+import { Frames } from "@mcode/core/machine/frames"
+import { Identity } from "@mcode/core/machine/identity"
+import { Join } from "@mcode/core/machine/join"
+import { Link } from "@mcode/core/machine/link"
+import { Machines } from "@mcode/core/machine/machines"
+import { MACHINE_LINK_PATH } from "@mcode/protocol/groups/machine"
+import { Global } from "@mcode/util/global"
 import {
   Cause,
   Clock,

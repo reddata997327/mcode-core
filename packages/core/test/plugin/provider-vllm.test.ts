@@ -1,13 +1,13 @@
-import { Bus } from "@opencode/core/bus"
-import { Config } from "@opencode/core/config"
-import { Integration } from "@opencode/core/integration"
-import { Model } from "@opencode/core/model"
-import { Plugin } from "@opencode/core/plugin"
-import { PluginHost } from "@opencode/core/plugin/host"
-import { ProviderPlugins } from "@opencode/core/plugin/provider"
-import { make, VLLMPlugin } from "@opencode/core/plugin/provider/vllm"
-import { Provider } from "@opencode/core/provider"
-import { Document, Event, Info } from "@opencode/schema/config"
+import { Bus } from "@mcode/core/bus"
+import { Config } from "@mcode/core/config"
+import { Integration } from "@mcode/core/integration"
+import { Model } from "@mcode/core/model"
+import { Plugin } from "@mcode/core/plugin"
+import { PluginHost } from "@mcode/core/plugin/host"
+import { ProviderPlugins } from "@mcode/core/plugin/provider"
+import { make, VLLMPlugin } from "@mcode/core/plugin/provider/vllm"
+import { Provider } from "@mcode/core/provider"
+import { Document, Event, Info } from "@mcode/schema/config"
 import { describe, expect } from "bun:test"
 import { Duration, Effect, Layer, Logger, Schema } from "effect"
 import { TestClock } from "effect/testing"
@@ -80,7 +80,7 @@ describe("VLLMPlugin", () => {
           expect(yield* providers.get(providerID)).toEqual({
             id: providerID,
             name: "vLLM",
-            package: "@opencode/ai/providers/openai-compatible",
+            package: "@mcode/ai/providers/openai-compatible",
             settings: { baseURL: `${server.url.origin}/v1`, provider: "vllm", apiKey: "" },
             activation: "enabled",
           })
@@ -271,7 +271,7 @@ describe("VLLMPlugin", () => {
           yield* providers.transform((editor) => {
             editor.update(providerID, (provider) => {
               provider.name = "vLLM"
-              provider.package = "@opencode/ai/providers/openai-compatible"
+              provider.package = "@mcode/ai/providers/openai-compatible"
               provider.integrationID = Integration.ID.make("vllm")
               provider.activation = "auto"
             })

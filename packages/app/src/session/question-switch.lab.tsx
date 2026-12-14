@@ -4,8 +4,8 @@ import {
   questionPendingDocument,
   recoveryDocument,
   requestHistoryDocument,
-} from "@opencode/session-ui/lab"
-import type { FormInfo } from "@opencode/client/promise"
+} from "@mcode/session-ui/lab"
+import type { FormInfo } from "@mcode/client/promise"
 import { Show } from "solid-js"
 import { SessionPreview } from "./lab-model"
 import { SessionQuestionDockClassic } from "./requests/session-question-dock-classic"

@@ -6,8 +6,8 @@
  */
 export * as WriteTool from "./write.js"
 
-import type { Context } from "@opencode/plugin/effect/plugin"
-import { ToolFailure } from "@opencode/ai/effect"
+import type { Context } from "@mcode/plugin/effect/plugin"
+import { ToolFailure } from "@mcode/ai/effect"
 import { Effect, Schema } from "effect"
 import { FileWrite } from "../../file-write.js"
 import { Flag } from "../../flag.js"

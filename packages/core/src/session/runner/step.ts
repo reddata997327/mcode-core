@@ -1,9 +1,9 @@
 export * as SessionStep from "./step.js"
 
-import { AI, AIError, type LLMRequest, type ToolCall } from "@opencode/ai/effect"
-import type { Agent } from "@opencode/schema/agent"
+import { AI, AIError, type LLMRequest, type ToolCall } from "@mcode/ai/effect"
+import type { Agent } from "@mcode/schema/agent"
 import { Cause, Clock, Context, Data, Deferred, Effect, Exit, Fiber, Option, Stream } from "effect"
-import { SessionError } from "@opencode/schema/session-error"
+import { SessionError } from "@mcode/schema/session-error"
 import { Bus } from "../../bus.js"
 import { Permission } from "../../permission.js"
 import { Snapshot } from "../../snapshot.js"

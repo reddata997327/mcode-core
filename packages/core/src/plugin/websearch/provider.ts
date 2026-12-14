@@ -1,9 +1,9 @@
 export * as WebSearchProvider from "./provider.js"
 
-import { define } from "@opencode/plugin/effect/plugin"
-import type { Context } from "@opencode/plugin/effect/plugin"
-import type { Credential } from "@opencode/schema/credential"
-import type { WebSearch } from "@opencode/schema/websearch"
+import { define } from "@mcode/plugin/effect/plugin"
+import type { Context } from "@mcode/plugin/effect/plugin"
+import type { Credential } from "@mcode/schema/credential"
+import type { WebSearch } from "@mcode/schema/websearch"
 import { Effect, Scope } from "effect"
 import { HttpClient } from "effect/http"
 

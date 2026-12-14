@@ -1,6 +1,6 @@
-import type { VcsApi } from "@opencode/client/effect/api"
-import type { FileDiff } from "@opencode/schema/file-diff"
-import type { Vcs } from "@opencode/schema/vcs"
+import type { VcsApi } from "@mcode/client/effect/api"
+import type { FileDiff } from "@mcode/schema/file-diff"
+import type { Vcs } from "@mcode/schema/vcs"
 import type { Effect } from "effect"
 import type { Transform } from "./registration.js"
 

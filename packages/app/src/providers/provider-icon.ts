@@ -1,4 +1,4 @@
-import { iconNames, type IconName } from "@opencode/ui/icons/provider"
+import { iconNames, type IconName } from "@mcode/ui/icons/provider"
 
 /**
  * The provider logo to show for a provider, or undefined when it has none of its own.

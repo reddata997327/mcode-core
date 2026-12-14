@@ -1,11 +1,11 @@
 import { createMemo, createSignal, For, onCleanup, Show, type JSX, type ParentProps } from "solid-js"
-import { AppIcon } from "@opencode/ui/app-icon"
-import { Icon } from "@opencode/ui/icon"
-import { Menu } from "@opencode/ui/menu"
-import { Loader } from "@opencode/ui/loader"
-import { SplitButton, SplitButtonAction, SplitButtonMenuTrigger } from "@opencode/ui/split-button"
-import { showToast } from "@opencode/ui/toast"
-import { Tooltip } from "@opencode/ui/tooltip"
+import { AppIcon } from "@mcode/ui/app-icon"
+import { Icon } from "@mcode/ui/icon"
+import { Menu } from "@mcode/ui/menu"
+import { Loader } from "@mcode/ui/loader"
+import { SplitButton, SplitButtonAction, SplitButtonMenuTrigger } from "@mcode/ui/split-button"
+import { showToast } from "@mcode/ui/toast"
+import { Tooltip } from "@mcode/ui/tooltip"
 import {
   createKeyed,
   usePlugin,
@@ -13,7 +13,7 @@ import {
   type OS,
   type MountedSession,
   type SessionScreen,
-} from "@opencode/plugin/gui"
+} from "@mcode/plugin/gui"
 import type { OpenApp } from "./apps"
 import { useShared } from "./context"
 

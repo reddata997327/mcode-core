@@ -587,7 +587,7 @@ Review the current changes. List findings in severity order.`,
 ]
 
 const countLines = [
-  'import { tool } from "@opencode-ai/plugin"',
+  'import { tool } from "@mcode/plugin"',
   "",
   "export default tool({",
   '  description: "Count lines in a file",',
@@ -657,7 +657,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: npm install --global @opencode/cli
+      - run: npm install --global @mcode/cli
       - run: opencode run --standalone --model opencode/claude-opus-5-5 "Review this repository"`
 
 const env = `# Loaded by your shell or CI, never committed

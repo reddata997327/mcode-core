@@ -10,11 +10,11 @@ import {
   VideoID,
   type VideoJob,
   type VideoRunning,
-} from "@opencode/schema/generate"
-import { Model } from "@opencode/schema/model"
-import { makeGlobalNode, Node } from "@opencode/util/effect/app-node"
-import { LayerNode } from "@opencode/util/effect/layer-node"
-import { Global } from "@opencode/util/global"
+} from "@mcode/schema/generate"
+import { Model } from "@mcode/schema/model"
+import { makeGlobalNode, Node } from "@mcode/util/effect/app-node"
+import { LayerNode } from "@mcode/util/effect/layer-node"
+import { Global } from "@mcode/util/global"
 import { Clock, Context, Duration, Effect, Fiber, FiberMap, Layer, Option, Queue, Schedule, Schema } from "effect"
 import { BlobStore } from "./blob-store.js"
 import { Database } from "./database/database.js"
@@ -34,7 +34,7 @@ export class NotFoundError extends Schema.TaggedError<NotFoundError>()("VideoGen
 
 const INTERVAL = Duration.seconds(5)
 
-export const PollInterval = Context.Reference<Duration.Input>("@opencode/VideoGeneration/PollInterval", {
+export const PollInterval = Context.Reference<Duration.Input>("@mcode/VideoGeneration/PollInterval", {
   defaultValue: () => INTERVAL,
 })
 const DEADLINE = Duration.hours(2)
@@ -82,7 +82,7 @@ export interface Interface {
   readonly cancel: (id: VideoID) => Effect.Effect<void, NotFoundError>
 }
 
-export class Service extends Context.Service<Service, Interface>()("@opencode/VideoGeneration") {}
+export class Service extends Context.Service<Service, Interface>()("@mcode/VideoGeneration") {}
 
 // `remote` is the provider's ID for the job; it never leaves this service.
 const fields = { model: Model.Ref, location: Location.Ref, created: Schema.Finite }

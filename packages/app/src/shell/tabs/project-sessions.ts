@@ -1,5 +1,5 @@
 import { batch, startTransition } from "solid-js"
-import type { SessionInfo } from "@opencode/client/promise"
+import type { SessionInfo } from "@mcode/client/promise"
 import { useGlobal, type ServerCtx } from "@/runtime/server/runtime"
 import { ServerConnection } from "@/runtime/server/registry"
 import type { Project } from "@/runtime/server/types"

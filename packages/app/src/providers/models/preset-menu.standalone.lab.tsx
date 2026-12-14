@@ -33,7 +33,7 @@ function makeModel(input: {
     api: {
       id: input.id,
       url: `https://api.${input.provider.id}.example/v1`,
-      npm: `@opencode/ai/providers/${input.provider.id}`,
+      npm: `@mcode/ai/providers/${input.provider.id}`,
     },
     name: input.name,
     family: input.family,

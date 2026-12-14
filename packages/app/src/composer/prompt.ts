@@ -6,15 +6,15 @@ import type {
   Prompt,
 } from "@/composer/state"
 import { createLegacyBlobReference } from "@/runtime/persistence/drafts"
-import type { PromptAttachment, SessionMessageUser } from "@opencode/client/promise"
+import type { PromptAttachment, SessionMessageUser } from "@mcode/client/promise"
 import { commentContextItem, readPromptPresentation } from "./comment-note"
 import { buildPromptRequest } from "./request"
 import { contextItemKey, type FileContextItem } from "./schema"
-import { getFilename } from "@opencode/util/path"
+import { getFilename } from "@mcode/util/path"
 import { createPathHelpers, decodeFilePath, stripFileProtocol, stripQueryAndHash } from "@/workspaces/files/path"
-import { Skill } from "@opencode/schema/skill"
-import { Session } from "@opencode/schema/session"
-import { sessionMentions } from "@opencode/util/session-mention"
+import { Skill } from "@mcode/schema/skill"
+import { Session } from "@mcode/schema/session"
+import { sessionMentions } from "@mcode/util/session-mention"
 
 type Inline =
   | { type: "session"; start: number; end: number; value: string; id: Session.ID; title?: string }

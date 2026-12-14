@@ -1,4 +1,4 @@
-import type { Plugin } from "@opencode/plugin/tui"
+import type { Plugin } from "@mcode/plugin/tui"
 import { useTerminalDimensions } from "../../../util/terminal-dimensions"
 import { onMount } from "solid-js"
 import { DialogHighlights } from "../../../component/dialog-highlights"

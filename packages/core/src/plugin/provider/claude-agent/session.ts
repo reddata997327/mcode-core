@@ -1,8 +1,8 @@
 export * as ClaudeSessionHooks from "./session.js"
 
-import { AssistantMessage, ToolMessage } from "@opencode/ai/effect"
-import type { Context } from "@opencode/plugin/effect/plugin"
-import type { SessionRequestMessage } from "@opencode/plugin/effect/session"
+import { AssistantMessage, ToolMessage } from "@mcode/ai/effect"
+import type { Context } from "@mcode/plugin/effect/plugin"
+import type { SessionRequestMessage } from "@mcode/plugin/effect/session"
 import { Effect, Schema } from "effect"
 import { RequestKind } from "./language-model/request-kind.js"
 import { ClaudeProvider } from "./provider.js"

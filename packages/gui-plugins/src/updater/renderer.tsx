@@ -1,8 +1,8 @@
-import { showToast } from "@opencode/ui/toast"
+import { showToast } from "@mcode/ui/toast"
 import { createSignal, lazy, onCleanup, Suspense, untrack } from "solid-js"
-import { Command, createKeyed, SettingsPage, TitlebarItem, type SetupContext, type Plugin } from "@opencode/plugin/gui"
-import { onIdle } from "@opencode/plugin/gui/builtin"
-import { Updater } from "@opencode/plugin/gui/updater"
+import { Command, createKeyed, SettingsPage, TitlebarItem, type SetupContext, type Plugin } from "@mcode/plugin/gui"
+import { onIdle } from "@mcode/plugin/gui/builtin"
+import { Updater } from "@mcode/plugin/gui/updater"
 import { updaterAction } from "./action"
 import {
   ACTION_CHUNK_TIMEOUT_MS,

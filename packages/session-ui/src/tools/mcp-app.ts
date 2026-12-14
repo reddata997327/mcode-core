@@ -1,4 +1,4 @@
-import type { McpAppCallResult, McpResourceContent } from "@opencode/client/promise"
+import type { McpAppCallResult, McpResourceContent } from "@mcode/client/promise"
 import { Effect, Option, Schema } from "effect"
 import type { ToolProps } from "./tool-renderer"
 

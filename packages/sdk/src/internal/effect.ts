@@ -1,8 +1,8 @@
 export * as EffectSdk from "./effect"
 
-import { OpenCode } from "@opencode/client/effect"
-import { Session } from "@opencode/core/session"
-import type { Workspace } from "@opencode/core/workspace"
+import { OpenCode } from "@mcode/client/effect"
+import { Session } from "@mcode/core/session"
+import type { Workspace } from "@mcode/core/workspace"
 import { Effect } from "effect"
 import type { Config, Scope } from "effect"
 import { FetchHttpClient, HttpClient } from "effect/http"

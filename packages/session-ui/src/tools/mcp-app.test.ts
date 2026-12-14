@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test"
-import type { McpResourceContent } from "@opencode/client/promise"
+import type { McpResourceContent } from "@mcode/client/promise"
 import { Option } from "effect"
 import {
   createMcpAppBridge,

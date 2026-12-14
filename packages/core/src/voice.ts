@@ -1,6 +1,6 @@
 export * as Voice from "./voice.js"
 
-import { Secret, type AIError } from "@opencode/ai/effect"
+import { Secret, type AIError } from "@mcode/ai/effect"
 import {
   Realtime,
   type RealtimeEngine,
@@ -8,8 +8,8 @@ import {
   type RealtimeTransport,
   type RealtimeTransportInput,
   type RealtimeTransportType,
-} from "@opencode/ai/experimental"
-import { makeLocationNode } from "@opencode/util/effect/app-node"
+} from "@mcode/ai/experimental"
+import { makeLocationNode } from "@mcode/util/effect/app-node"
 import { Context, Effect, Layer, Schema } from "effect"
 import { HttpClient } from "effect/http"
 import { Credential } from "./credential.js"
@@ -54,7 +54,7 @@ export interface Interface {
   readonly session: (input: SessionInput) => Effect.Effect<RealtimeTransport, Error>
 }
 
-export class Service extends Context.Service<Service, Interface>()("@opencode/Voice") {}
+export class Service extends Context.Service<Service, Interface>()("@mcode/Voice") {}
 
 export const layer = Layer.effect(
   Service,

@@ -1,12 +1,12 @@
 export * as QuestionTool from "./question.js"
 
-import type { Context } from "@opencode/plugin/effect/plugin"
-import { ToolFailure } from "@opencode/ai/effect"
+import type { Context } from "@mcode/plugin/effect/plugin"
+import { ToolFailure } from "@mcode/ai/effect"
 import { Effect, Schema } from "effect"
 import { CodeModeTool } from "../../codemode/tool.js"
 import { Form } from "../../form.js"
 import { Permission } from "../../permission.js"
-import { Question } from "@opencode/schema/question"
+import { Question } from "@mcode/schema/question"
 
 export const name = "question"
 

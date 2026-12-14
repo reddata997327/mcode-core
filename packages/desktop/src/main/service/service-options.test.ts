@@ -3,7 +3,7 @@ import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "nod
 import { tmpdir } from "node:os"
 import path from "node:path"
 import { NodeFileSystem } from "@effect/platform-node"
-import { Service } from "@opencode/client/service"
+import { Service } from "@mcode/client/service"
 import { Effect } from "effect"
 import { ServiceOptions } from "./service-options"
 

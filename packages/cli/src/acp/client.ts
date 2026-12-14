@@ -1,12 +1,12 @@
-import { ClientError } from "@opencode/client/effect"
+import { ClientError } from "@mcode/client/effect"
 import {
   CommandExecutionError,
   CommandNotFoundError,
   InvalidCursorError,
   InvalidRequestError,
   SessionNotFoundError,
-} from "@opencode/protocol/errors"
-import { Session } from "@opencode/schema/session"
+} from "@mcode/protocol/errors"
+import { Session } from "@mcode/schema/session"
 import { Effect, Schema } from "effect"
 import { HttpClientError } from "effect/http"
 import { ACPError } from "./error"

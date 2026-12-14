@@ -1,15 +1,15 @@
-import { Config } from "@opencode/core/config"
-import { ConfigIdentityPlugin } from "@opencode/core/config/plugin/identity"
-import { ConfigProviderPlugin } from "@opencode/core/config/plugin/provider"
-import { Credential } from "@opencode/core/credential"
-import { Identity } from "@opencode/core/identity"
-import { Integration } from "@opencode/core/integration"
-import { Model } from "@opencode/core/model"
-import { Plugin } from "@opencode/core/plugin"
-import { PluginHost } from "@opencode/core/plugin/host"
-import { LiteLLMPlugin } from "@opencode/core/plugin/provider/litellm"
-import { Provider } from "@opencode/core/provider"
-import { Document, Info } from "@opencode/schema/config"
+import { Config } from "@mcode/core/config"
+import { ConfigIdentityPlugin } from "@mcode/core/config/plugin/identity"
+import { ConfigProviderPlugin } from "@mcode/core/config/plugin/provider"
+import { Credential } from "@mcode/core/credential"
+import { Identity } from "@mcode/core/identity"
+import { Integration } from "@mcode/core/integration"
+import { Model } from "@mcode/core/model"
+import { Plugin } from "@mcode/core/plugin"
+import { PluginHost } from "@mcode/core/plugin/host"
+import { LiteLLMPlugin } from "@mcode/core/plugin/provider/litellm"
+import { Provider } from "@mcode/core/provider"
+import { Document, Info } from "@mcode/schema/config"
 import { describe, expect } from "bun:test"
 import { Clock, Effect, Schema } from "effect"
 import { TestClock } from "effect/testing"
@@ -201,7 +201,7 @@ describe("LiteLLMPlugin", () => {
         expect(litellm.state.requests[0]?.path).toBe("/v1/model/info")
         expect(yield* providers.get(providerID)).toMatchObject({
           name: "LiteLLM",
-          package: "@opencode/ai/providers/openai-compatible",
+          package: "@mcode/ai/providers/openai-compatible",
           activation: "enabled",
           settings: { baseURL: `${litellm.origin}/v1`, provider: "litellm" },
         })

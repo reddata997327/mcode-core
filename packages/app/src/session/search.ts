@@ -1,4 +1,4 @@
-import { parseSessionID } from "@opencode/util/session-mention"
+import { parseSessionID } from "@mcode/util/session-mention"
 
 export function looksLikeSessionID(value: string) {
   return parseSessionID(value) !== undefined

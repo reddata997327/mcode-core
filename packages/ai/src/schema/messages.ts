@@ -1,5 +1,5 @@
 import { Schema, SchemaTransformation } from "effect"
-import { withStatics } from "@opencode/schema/schema"
+import { withStatics } from "@mcode/schema/schema"
 import {
   type BaseRequest,
   CacheHint,

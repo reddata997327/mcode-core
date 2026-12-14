@@ -1,21 +1,21 @@
-import { Agent } from "@opencode/core/agent"
-import { Bus } from "@opencode/core/bus"
-import { Config } from "@opencode/core/config"
-import { ConfigIdentityPlugin } from "@opencode/core/config/plugin/identity"
-import { ConfigProviderPlugin } from "@opencode/core/config/plugin/provider"
-import { Credential } from "@opencode/core/credential"
-import { Identity } from "@opencode/core/identity"
-import { Integration } from "@opencode/core/integration"
-import { Model } from "@opencode/core/model"
-import { Plugin } from "@opencode/core/plugin"
-import { PluginHooks } from "@opencode/core/plugin/hooks"
-import { PluginHost } from "@opencode/core/plugin/host"
-import { ProviderPlugins } from "@opencode/core/plugin/provider"
-import { KongPlugin } from "@opencode/core/plugin/provider/kong"
-import { Provider } from "@opencode/core/provider"
-import { Session } from "@opencode/core/session"
-import { define } from "@opencode/plugin/effect/plugin"
-import { Document, Event, Info } from "@opencode/schema/config"
+import { Agent } from "@mcode/core/agent"
+import { Bus } from "@mcode/core/bus"
+import { Config } from "@mcode/core/config"
+import { ConfigIdentityPlugin } from "@mcode/core/config/plugin/identity"
+import { ConfigProviderPlugin } from "@mcode/core/config/plugin/provider"
+import { Credential } from "@mcode/core/credential"
+import { Identity } from "@mcode/core/identity"
+import { Integration } from "@mcode/core/integration"
+import { Model } from "@mcode/core/model"
+import { Plugin } from "@mcode/core/plugin"
+import { PluginHooks } from "@mcode/core/plugin/hooks"
+import { PluginHost } from "@mcode/core/plugin/host"
+import { ProviderPlugins } from "@mcode/core/plugin/provider"
+import { KongPlugin } from "@mcode/core/plugin/provider/kong"
+import { Provider } from "@mcode/core/provider"
+import { Session } from "@mcode/core/session"
+import { define } from "@mcode/plugin/effect/plugin"
+import { Document, Event, Info } from "@mcode/schema/config"
 import { describe, expect } from "bun:test"
 import { Effect, Schema } from "effect"
 import { TestClock } from "effect/testing"
@@ -78,7 +78,7 @@ const Catalog = define({
   effect: Effect.fn(function* (ctx) {
     yield* ctx.provider.transform((providers) => {
       providers.add({
-        info: { ...Provider.Info.empty(Provider.ID.openai), name: "OpenAI", package: "@opencode/ai/providers/openai" },
+        info: { ...Provider.Info.empty(Provider.ID.openai), name: "OpenAI", package: "@mcode/ai/providers/openai" },
         models: [
           {
             ...Model.Info.default(Provider.ID.openai, Model.ID.make("gpt-test")),
@@ -97,7 +97,7 @@ const Catalog = define({
         info: {
           ...Provider.Info.empty(Provider.ID.anthropic),
           name: "Anthropic",
-          package: "@opencode/ai/providers/anthropic",
+          package: "@mcode/ai/providers/anthropic",
         },
         models: [
           {
@@ -234,7 +234,7 @@ describe("KongPlugin", () => {
         expect(yield* providers.get(providerID)).toMatchObject({
           name: "Kong AI Gateway",
           integrationID,
-          package: "@opencode/ai/providers/openai-compatible",
+          package: "@mcode/ai/providers/openai-compatible",
           activation: "enabled",
           settings: { baseURL: kong.route, provider: "kong" },
         })
@@ -435,7 +435,7 @@ describe("KongPlugin", () => {
           (item) => item?.package !== undefined && item.package !== "",
         )
         expect(provider).toMatchObject({
-          package: "@opencode/ai/providers/openai-compatible",
+          package: "@mcode/ai/providers/openai-compatible",
           settings: { baseURL: "http://127.0.0.1:9/openai" },
         })
         expect(yield* models.get(providerID, Model.ID.make("gpt-test"))).toMatchObject({ name: "GPT Test" })

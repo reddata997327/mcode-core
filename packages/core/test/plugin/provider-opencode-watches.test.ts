@@ -1,20 +1,20 @@
 import { describe, expect } from "bun:test"
-import type { Plugin as PluginContext } from "@opencode/plugin/effect"
+import type { Plugin as PluginContext } from "@mcode/plugin/effect"
 import { DateTime, Effect, Layer } from "effect"
 import { TestClock } from "effect/testing"
-import { Credential } from "@opencode/core/credential"
-import { Flag } from "@opencode/core/flag"
-import { Integration } from "@opencode/core/integration"
-import { Plugin } from "@opencode/core/plugin"
-import { PluginHooks } from "@opencode/core/plugin/hooks"
-import { PluginHost } from "@opencode/core/plugin/host"
-import { OpencodePlugin } from "@opencode/core/plugin/provider/opencode"
-import { OpencodeWatches } from "@opencode/core/plugin/provider/opencode-watches"
-import { Session } from "@opencode/core/session"
-import { SyntheticConflictError } from "@opencode/core/session/error"
-import { SessionMessage } from "@opencode/core/session/message"
-import { Tool } from "@opencode/core/tool"
-import { Agent } from "@opencode/core/agent"
+import { Credential } from "@mcode/core/credential"
+import { Flag } from "@mcode/core/flag"
+import { Integration } from "@mcode/core/integration"
+import { Plugin } from "@mcode/core/plugin"
+import { PluginHooks } from "@mcode/core/plugin/hooks"
+import { PluginHost } from "@mcode/core/plugin/host"
+import { OpencodePlugin } from "@mcode/core/plugin/provider/opencode"
+import { OpencodeWatches } from "@mcode/core/plugin/provider/opencode-watches"
+import { Session } from "@mcode/core/session"
+import { SyntheticConflictError } from "@mcode/core/session/error"
+import { SessionMessage } from "@mcode/core/session/message"
+import { Tool } from "@mcode/core/tool"
+import { Agent } from "@mcode/core/agent"
 import { advance } from "../lib/clock"
 import { eventually, waitUntil } from "../lib/eventually"
 import { testEffect } from "../lib/effect"
@@ -1170,7 +1170,7 @@ describe("OpencodePlugin event watches", () => {
           agent: Agent.ID.make("build"),
           messageID: SessionMessage.ID.create(),
           id: Tool.CallID.make("call_shell"),
-          input: { command: "npx -y @opencode/console@latest artifact share ./shots --name mcp-tab 2>&1 | tail -5" },
+          input: { command: "npx -y @mcode/console@latest artifact share ./shots --name mcp-tab 2>&1 | tail -5" },
           status: "completed",
           result: { output: { exitCode: 0, output: "Shared mcp-tab: https://share.opncd.ai/x\n", wallTimeSeconds: 1 } },
         })

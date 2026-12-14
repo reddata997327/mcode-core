@@ -1,7 +1,7 @@
 import { describe, expect, test } from "bun:test"
-import { CodeModeCatalog } from "@opencode/core/codemode/catalog"
-import { CodeModeInstructions } from "@opencode/core/codemode/instructions"
-import { toolExpression } from "@opencode/codemode"
+import { CodeModeCatalog } from "@mcode/core/codemode/catalog"
+import { CodeModeInstructions } from "@mcode/core/codemode/instructions"
+import { toolExpression } from "@mcode/codemode"
 import { Schema } from "effect"
 
 const tool = (name: string, description: string, pinned = false): CodeModeCatalog.Tool => ({

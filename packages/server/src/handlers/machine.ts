@@ -1,23 +1,23 @@
 import { NodeHttpServerRequest } from "@effect/platform-node"
 import { type WebSocket, WebSocketServer } from "@effect/platform-node-shared/NodeWS"
-import { App } from "@opencode/core/app"
-import { Config } from "@opencode/core/config"
-import { Environment } from "@opencode/core/environment/index"
-import { EnvironmentPath } from "@opencode/core/environment/path"
-import { Environments } from "@opencode/core/environments"
-import { Flag } from "@opencode/core/flag"
-import { Location } from "@opencode/core/location"
-import { LocationServiceMap } from "@opencode/core/location-service-map"
-import { describeRefusal, NotSent } from "@opencode/core/machine/driver"
-import { Frames } from "@opencode/core/machine/frames"
-import { Identity } from "@opencode/core/machine/identity"
-import { Iroh } from "@opencode/core/machine/iroh"
-import { Join } from "@opencode/core/machine/join"
-import { Link } from "@opencode/core/machine/link"
-import { Machines } from "@opencode/core/machine/machines"
-import { AbsolutePath } from "@opencode/core/schema"
-import { Workspace } from "@opencode/core/workspace"
-import { WorkspaceDriver } from "@opencode/core/workspace/driver"
+import { App } from "@mcode/core/app"
+import { Config } from "@mcode/core/config"
+import { Environment } from "@mcode/core/environment/index"
+import { EnvironmentPath } from "@mcode/core/environment/path"
+import { Environments } from "@mcode/core/environments"
+import { Flag } from "@mcode/core/flag"
+import { Location } from "@mcode/core/location"
+import { LocationServiceMap } from "@mcode/core/location-service-map"
+import { describeRefusal, NotSent } from "@mcode/core/machine/driver"
+import { Frames } from "@mcode/core/machine/frames"
+import { Identity } from "@mcode/core/machine/identity"
+import { Iroh } from "@mcode/core/machine/iroh"
+import { Join } from "@mcode/core/machine/join"
+import { Link } from "@mcode/core/machine/link"
+import { Machines } from "@mcode/core/machine/machines"
+import { AbsolutePath } from "@mcode/core/schema"
+import { Workspace } from "@mcode/core/workspace"
+import { WorkspaceDriver } from "@mcode/core/workspace/driver"
 import {
   ConflictError,
   FileNotFoundError,
@@ -26,16 +26,16 @@ import {
   MachineNotFoundError,
   ServiceUnavailableError,
   UnauthorizedError,
-} from "@opencode/protocol/errors"
+} from "@mcode/protocol/errors"
 import {
   isWebSocketUpgrade,
   MACHINE_FILE_READ_PATH,
   MACHINE_FILE_TICKET_QUERY,
-} from "@opencode/protocol/groups/machine"
-import type { Machine } from "@opencode/schema/machine"
-import { makeGlobalNode } from "@opencode/util/effect/app-node"
-import { FSUtil } from "@opencode/util/fs-util"
-import { Global } from "@opencode/util/global"
+} from "@mcode/protocol/groups/machine"
+import type { Machine } from "@mcode/schema/machine"
+import { makeGlobalNode } from "@mcode/util/effect/app-node"
+import { FSUtil } from "@mcode/util/fs-util"
+import { Global } from "@mcode/util/global"
 import { Clock, Context, Effect, Latch, Layer, Option, Schedule, Schema, Scope, Semaphore, Stream } from "effect"
 import { HttpMiddleware, type HttpServerRequest, HttpServerResponse } from "effect/http"
 import { HttpApiSchema } from "effect/http-api"
@@ -82,7 +82,7 @@ export const CLOSE = 1008
  * Only for tests, as `Link.Fixed` is: called with the endpoint's `ws` server when it is made, so a test can count its
  * clients and watch a socket from the home's side. Production never sets it.
  */
-export const Watch = Context.Reference<(sockets: WebSocketServer) => void>("@opencode/MachineLink/Watch", {
+export const Watch = Context.Reference<(sockets: WebSocketServer) => void>("@mcode/MachineLink/Watch", {
   defaultValue: () => () => {},
 })
 
@@ -127,7 +127,7 @@ export namespace MachinesFlag {
     readonly relays?: Effect.Effect<ReadonlyArray<string> | false | undefined>
   }
 
-  export class Service extends Context.Service<Service, Interface>()("@opencode/MachineLink/MachinesFlag") {}
+  export class Service extends Context.Service<Service, Interface>()("@mcode/MachineLink/MachinesFlag") {}
 
   export const node = makeGlobalNode({
     service: Service,

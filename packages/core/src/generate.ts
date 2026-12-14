@@ -9,7 +9,7 @@ import {
   type VideoAspectRatio,
   type VideoModel,
   type VideoStatus,
-} from "@opencode/ai/effect"
+} from "@mcode/ai/effect"
 import type {
   DecisionRequest,
   DecisionResult,
@@ -19,12 +19,12 @@ import type {
   TranscriptionResult,
   SpeechRequest,
   VideoRequest,
-} from "@opencode/schema/generate"
-import { Money } from "@opencode/schema/money"
-import { SessionID } from "@opencode/schema/session-id"
+} from "@mcode/schema/generate"
+import { Money } from "@mcode/schema/money"
+import { SessionID } from "@mcode/schema/session-id"
 import { absurd, Context, Effect, Exit, Layer, Option, Result, Schema, Scope, Sink, Stream } from "effect"
 import { HttpClient } from "effect/http"
-import { makeLocationNode } from "@opencode/util/effect/app-node"
+import { makeLocationNode } from "@mcode/util/effect/app-node"
 import { App } from "./app.js"
 import { AIHttpClient, aiClient, aiHttpClient } from "./effect/app-node-platform.js"
 import { Integration } from "./integration.js"
@@ -154,7 +154,7 @@ export interface Interface {
   }
 }
 
-export class Service extends Context.Service<Service, Interface>()("@opencode/Generate") {}
+export class Service extends Context.Service<Service, Interface>()("@mcode/Generate") {}
 
 export const layer = Layer.effect(
   Service,

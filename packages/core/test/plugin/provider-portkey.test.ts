@@ -1,21 +1,21 @@
-import { Agent } from "@opencode/core/agent"
-import { Bus } from "@opencode/core/bus"
-import { Config } from "@opencode/core/config"
-import { ConfigIdentityPlugin } from "@opencode/core/config/plugin/identity"
-import { ConfigProviderPlugin } from "@opencode/core/config/plugin/provider"
-import { Credential } from "@opencode/core/credential"
-import { Identity } from "@opencode/core/identity"
-import { Integration } from "@opencode/core/integration"
-import { Model } from "@opencode/core/model"
-import { Plugin } from "@opencode/core/plugin"
-import { PluginHooks } from "@opencode/core/plugin/hooks"
-import { PluginHost } from "@opencode/core/plugin/host"
-import { ProviderPlugins } from "@opencode/core/plugin/provider"
-import { PortkeyPlugin } from "@opencode/core/plugin/provider/portkey"
-import { Provider } from "@opencode/core/provider"
-import { Session } from "@opencode/core/session"
-import { Document, Event, Info } from "@opencode/schema/config"
-import { Money } from "@opencode/schema/money"
+import { Agent } from "@mcode/core/agent"
+import { Bus } from "@mcode/core/bus"
+import { Config } from "@mcode/core/config"
+import { ConfigIdentityPlugin } from "@mcode/core/config/plugin/identity"
+import { ConfigProviderPlugin } from "@mcode/core/config/plugin/provider"
+import { Credential } from "@mcode/core/credential"
+import { Identity } from "@mcode/core/identity"
+import { Integration } from "@mcode/core/integration"
+import { Model } from "@mcode/core/model"
+import { Plugin } from "@mcode/core/plugin"
+import { PluginHooks } from "@mcode/core/plugin/hooks"
+import { PluginHost } from "@mcode/core/plugin/host"
+import { ProviderPlugins } from "@mcode/core/plugin/provider"
+import { PortkeyPlugin } from "@mcode/core/plugin/provider/portkey"
+import { Provider } from "@mcode/core/provider"
+import { Session } from "@mcode/core/session"
+import { Document, Event, Info } from "@mcode/schema/config"
+import { Money } from "@mcode/schema/money"
 import { describe, expect } from "bun:test"
 import { Effect, Schema } from "effect"
 import { TestClock } from "effect/testing"
@@ -87,12 +87,12 @@ const catalog = Effect.fn(function* () {
     editor.add({
       info: {
         ...Provider.Info.empty(Provider.ID.make("reseller")),
-        package: "@opencode/ai/providers/openai-compatible",
+        package: "@mcode/ai/providers/openai-compatible",
       },
       models: [model("reseller", "gpt-4o", { name: "GPT-4o (reseller)", limit: { context: 64_000, output: 4_096 } })],
     })
     editor.add({
-      info: { ...Provider.Info.empty(Provider.ID.make("openai")), package: "@opencode/ai/providers/openai" },
+      info: { ...Provider.Info.empty(Provider.ID.make("openai")), package: "@mcode/ai/providers/openai" },
       models: [
         model("openai", "gpt-4o", {
           name: "GPT-4o",
@@ -112,7 +112,7 @@ const catalog = Effect.fn(function* () {
       ],
     })
     editor.add({
-      info: { ...Provider.Info.empty(Provider.ID.make("anthropic")), package: "@opencode/ai/providers/anthropic" },
+      info: { ...Provider.Info.empty(Provider.ID.make("anthropic")), package: "@mcode/ai/providers/anthropic" },
       models: [
         model("anthropic", "claude-sonnet-4-5", {
           name: "Claude Sonnet 4.5",
@@ -244,7 +244,7 @@ describe("PortkeyPlugin", () => {
         expect(yield* providers.get(providerID)).toMatchObject({
           name: "Portkey",
           integrationID,
-          package: "@opencode/ai/providers/openai-compatible",
+          package: "@mcode/ai/providers/openai-compatible",
           activation: "enabled",
           settings: { baseURL: `${portkey.origin}/v1`, provider: "portkey" },
         })

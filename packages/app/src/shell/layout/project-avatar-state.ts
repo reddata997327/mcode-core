@@ -1,6 +1,6 @@
 import { createMemo, type Accessor } from "solid-js"
-import type { SessionInfo } from "@opencode/client/promise"
-import type { Data } from "@opencode/client/solid"
+import type { SessionInfo } from "@mcode/client/promise"
+import type { Data } from "@mcode/client/solid"
 import { useGlobal, type ServerCtx } from "@/runtime/server/runtime"
 import { sessionPermissionRequest, sessionFormRequest } from "@/session/requests/session-request-tree"
 import { needsUser } from "@/session/requests/auto-approve-machine"

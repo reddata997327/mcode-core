@@ -2,20 +2,20 @@ export * as ServerWorkerd from "./workerd"
 
 import { Context, Effect } from "effect"
 import type { Layer } from "effect"
-import { BlobStore } from "@opencode/core/blob-store"
-import { ConfigPluginSource } from "@opencode/core/config/plugin/source"
-import { Database } from "@opencode/core/database/database"
-import { sqliteLayer } from "@opencode/core/database/sqlite.workerd"
-import type { DurableObjectStorage } from "@opencode/core/database/sqlite.workerd"
-import { EnvironmentHost } from "@opencode/core/environment/host"
-import { WorkspaceConnector } from "@opencode/core/environment/workspace-connector"
-import { Image } from "@opencode/core/image"
-import { Identity } from "@opencode/core/machine/identity"
-import { VideoGeneration } from "@opencode/core/video-generation"
-import { Workspace } from "@opencode/core/workspace"
-import { CrossSpawnSpawner } from "@opencode/util/cross-spawn-spawner"
-import type { LayerNode } from "@opencode/util/effect/layer-node"
-import { Npm } from "@opencode/util/npm"
+import { BlobStore } from "@mcode/core/blob-store"
+import { ConfigPluginSource } from "@mcode/core/config/plugin/source"
+import { Database } from "@mcode/core/database/database"
+import { sqliteLayer } from "@mcode/core/database/sqlite.workerd"
+import type { DurableObjectStorage } from "@mcode/core/database/sqlite.workerd"
+import { EnvironmentHost } from "@mcode/core/environment/host"
+import { WorkspaceConnector } from "@mcode/core/environment/workspace-connector"
+import { Image } from "@mcode/core/image"
+import { Identity } from "@mcode/core/machine/identity"
+import { VideoGeneration } from "@mcode/core/video-generation"
+import { Workspace } from "@mcode/core/workspace"
+import { CrossSpawnSpawner } from "@mcode/util/cross-spawn-spawner"
+import type { LayerNode } from "@mcode/util/effect/layer-node"
+import { Npm } from "@mcode/util/npm"
 import { ServerFetch } from "./fetch"
 import { MachinesFlag } from "./handlers/machine"
 import type { ServerOptions } from "./options"
@@ -32,7 +32,7 @@ import { WorkerdMachineLink } from "./workerd-machine-link"
  * - `Workspace` is configured with `keepWarm: 0`, `pollInterval: null`, and
  *   `storage.setAlarm` scheduling so the Durable Object can hibernate at zero
  *   idle cost. Callers forward the Durable Object's `alarm()` method to
- *   `handler.alarm()` (or `opencode.alarm()` via `@opencode/sdk/workerd`).
+ *   `handler.alarm()` (or `opencode.alarm()` via `@mcode/sdk/workerd`).
  * - Watcher is disabled through its option flag; pty, fff, and photon native
  *   modules resolve to inert stubs under the `workerd` bundle condition (pass
  *   `options.image` to supply a host image resizer).

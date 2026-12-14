@@ -1,10 +1,10 @@
 import { APICallError } from "@ai-sdk/provider"
 import type { LanguageModelV3, LanguageModelV3CallOptions, LanguageModelV3StreamPart } from "@ai-sdk/provider"
 import { createOpenAICompatible } from "@ai-sdk/openai-compatible"
-import { AISDK } from "@opencode/core/aisdk"
-import { ModelRetry } from "@opencode/core/model-retry"
-import { Model } from "@opencode/core/model"
-import { Provider } from "@opencode/core/provider"
+import { AISDK } from "@mcode/core/aisdk"
+import { ModelRetry } from "@mcode/core/model-retry"
+import { Model } from "@mcode/core/model"
+import { Provider } from "@mcode/core/provider"
 import {
   AI,
   ai,
@@ -15,7 +15,7 @@ import {
   Message,
   ProviderID,
   type LLMRequest,
-} from "@opencode/ai/effect"
+} from "@mcode/ai/effect"
 import { expect } from "bun:test"
 import { Effect, Fiber, Layer, Stream } from "effect"
 import { TestClock } from "effect/testing"

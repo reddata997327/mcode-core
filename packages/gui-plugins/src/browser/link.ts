@@ -1,4 +1,4 @@
-import { encodeFilePath } from "@opencode/util/path"
+import { encodeFilePath } from "@mcode/util/path"
 import { workspacePrefix } from "./remote-address"
 
 /** The file:// URL of a workspace-relative path. */

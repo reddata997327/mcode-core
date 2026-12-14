@@ -1,13 +1,13 @@
 import { describe, expect, test } from "bun:test"
 import { randomBytes } from "node:crypto"
-import { makeFiles } from "@opencode/core/environment/index"
-import { Identity } from "@opencode/core/machine/identity"
-import { Link } from "@opencode/core/machine/link"
-import { FromWorker, Instance, ToWorker } from "@opencode/core/machine/wire"
-import { WorkerClient } from "@opencode/core/machine/worker-client"
-import { Environment } from "@opencode/schema/environment"
-import { Workspace } from "@opencode/schema/workspace"
-import { CrossSpawnSpawner } from "@opencode/util/cross-spawn-spawner"
+import { makeFiles } from "@mcode/core/environment/index"
+import { Identity } from "@mcode/core/machine/identity"
+import { Link } from "@mcode/core/machine/link"
+import { FromWorker, Instance, ToWorker } from "@mcode/core/machine/wire"
+import { WorkerClient } from "@mcode/core/machine/worker-client"
+import { Environment } from "@mcode/schema/environment"
+import { Workspace } from "@mcode/schema/workspace"
+import { CrossSpawnSpawner } from "@mcode/util/cross-spawn-spawner"
 import { Cause, Deferred, Effect, Exit, Fiber, Queue, Schema, Stream } from "effect"
 import { ChildProcess, ChildProcessSpawner } from "effect/process"
 import {
@@ -150,7 +150,7 @@ const startMockWorker = (
   return done
 }
 
-describe("@opencode/sdk/environment — EnvironmentDriver", () => {
+describe("@mcode/sdk/environment — EnvironmentDriver", () => {
   test("adapts exec, stdin, file overrides, memoized options, and stream reuse guards", async () => {
     const seen: Array<{ command: string; args: ReadonlyArray<string>; cwd: string; stdinText: string }> = []
     let homeCalls = 0
@@ -404,7 +404,7 @@ describe("@opencode/sdk/environment — EnvironmentDriver", () => {
   })
 })
 
-describe("@opencode/sdk/environment — WorkspaceProvider", () => {
+describe("@mcode/sdk/environment — WorkspaceProvider", () => {
   test("adapts create, connect, saveBinding, suspendForIdle, destroy, and hostIdentity", async () => {
     const key = Identity.fromSeed(new Uint8Array(randomBytes(32)))
     const signer = makeSigner(key)
@@ -583,7 +583,7 @@ describe("@opencode/sdk/environment — WorkspaceProvider", () => {
   })
 })
 
-describe("@opencode/sdk/environment — WorkerTransport", () => {
+describe("@mcode/sdk/environment — WorkerTransport", () => {
   test("fromWebSocket attaches listeners synchronously on an already-OPEN socket and closes with scope", async () => {
     const homeKey = Identity.fromSeed(new Uint8Array(randomBytes(32)))
     const workerKey = Identity.fromSeed(new Uint8Array(randomBytes(32)))

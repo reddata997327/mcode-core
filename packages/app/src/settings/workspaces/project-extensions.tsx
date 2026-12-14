@@ -1,8 +1,8 @@
-import { Button } from "@opencode/ui/button"
-import { Icon } from "@opencode/ui/icon"
-import { Switch } from "@opencode/ui/switch"
-import { Tabs } from "@opencode/ui/tabs"
-import { isLocationNotFoundError } from "@opencode/client/promise"
+import { Button } from "@mcode/ui/button"
+import { Icon } from "@mcode/ui/icon"
+import { Switch } from "@mcode/ui/switch"
+import { Tabs } from "@mcode/ui/tabs"
+import { isLocationNotFoundError } from "@mcode/client/promise"
 import {
   type Component,
   For,

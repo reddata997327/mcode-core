@@ -1,7 +1,7 @@
-import type { SessionMessageAssistant } from "@opencode/client/promise"
+import type { SessionMessageAssistant } from "@mcode/client/promise"
 import { Option, Schema } from "effect"
-import { GoRefusal } from "@opencode/schema/go-refusal"
-import type { UiI18n } from "@opencode/ui/context/i18n"
+import { GoRefusal } from "@mcode/schema/go-refusal"
+import type { UiI18n } from "@mcode/ui/context/i18n"
 import type { TurnErrorInfo } from "./turn-phase-machine"
 
 /**

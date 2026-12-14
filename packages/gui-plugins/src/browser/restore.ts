@@ -1,6 +1,6 @@
-import { Browser } from "@opencode/plugin-browser/rpc"
+import { Browser } from "@mcode/plugin-browser/rpc"
 import { Schema } from "effect"
-import type { BuiltinMainStorage, MainStoreFrom } from "@opencode/plugin/gui/builtin"
+import type { BuiltinMainStorage, MainStoreFrom } from "@mcode/plugin/gui/builtin"
 import type { TabActivity } from "./policy"
 
 const Stored = Schema.Struct({

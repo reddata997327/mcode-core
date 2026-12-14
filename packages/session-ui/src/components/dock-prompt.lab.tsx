@@ -1,4 +1,4 @@
-import { Button } from "@opencode/ui/button"
+import { Button } from "@mcode/ui/button"
 import { DockPrompt } from "./dock-prompt"
 
 export default {

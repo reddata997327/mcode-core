@@ -1,6 +1,6 @@
 export * as WebSearchMcp from "./mcp.js"
 
-import { isRecord } from "@opencode/util/record"
+import { isRecord } from "@mcode/util/record"
 import { Duration, Effect, Option, Schema, Scope } from "effect"
 import { HttpClient, HttpClientRequest, HttpClientResponse } from "effect/http"
 import { collectBoundedResponseBody } from "../../tool/http-body.js"

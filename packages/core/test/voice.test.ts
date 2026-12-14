@@ -1,11 +1,11 @@
 import { expect } from "bun:test"
-import { AIHttpClient } from "@opencode/core/effect/app-node-platform"
-import { Credential } from "@opencode/core/credential"
-import { Integration } from "@opencode/core/integration"
-import { Model } from "@opencode/core/model"
-import { ModelsDev } from "@opencode/core/models-dev"
-import { Provider } from "@opencode/core/provider"
-import { Voice } from "@opencode/core/voice"
+import { AIHttpClient } from "@mcode/core/effect/app-node-platform"
+import { Credential } from "@mcode/core/credential"
+import { Integration } from "@mcode/core/integration"
+import { Model } from "@mcode/core/model"
+import { ModelsDev } from "@mcode/core/models-dev"
+import { Provider } from "@mcode/core/provider"
+import { Voice } from "@mcode/core/voice"
 import { Effect, Layer } from "effect"
 import { HttpClient, type HttpClientRequest, HttpClientResponse } from "effect/http"
 import { TestClock } from "effect/testing"
@@ -67,7 +67,7 @@ const modelsDev = Layer.mock(ModelsDev.Service, {
           id: Provider.ID.make(id),
           name: id,
           activation: "auto" as const,
-          package: "@opencode/ai/providers/openai",
+          package: "@mcode/ai/providers/openai",
         },
         models: [],
         voices,

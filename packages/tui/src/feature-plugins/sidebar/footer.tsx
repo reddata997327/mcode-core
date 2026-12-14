@@ -1,4 +1,4 @@
-import { Plugin } from "@opencode/plugin/tui"
+import { Plugin } from "@mcode/plugin/tui"
 import { createMemo, Show } from "solid-js"
 import { useTerminalDimensions } from "../../util/terminal-dimensions"
 import { FilePath } from "../../ui/file-path"

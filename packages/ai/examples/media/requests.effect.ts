@@ -1,6 +1,6 @@
 import { Effect } from "effect"
-import { AI, ai } from "@opencode/ai/effect"
-import { assemblyai, openai, xai } from "@opencode/ai/providers"
+import { AI, ai } from "@mcode/ai/effect"
+import { assemblyai, openai, xai } from "@mcode/ai/providers"
 
 const provider = openai()
 

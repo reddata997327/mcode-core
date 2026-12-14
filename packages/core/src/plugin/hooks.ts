@@ -1,14 +1,14 @@
 export * as PluginHooks from "./hooks.js"
 
-import type { AISDKHooks } from "@opencode/plugin/effect/aisdk"
-import type { SessionHooks, SessionRequestMessage } from "@opencode/plugin/effect/session"
-import type { ShellHooks } from "@opencode/plugin/effect/shell"
-import type { ToolFailures, ToolHooks } from "@opencode/plugin/effect/tool"
-import type { ModelHookOptions } from "@opencode/plugin/effect/registration"
-import type { PermissionHooks } from "@opencode/plugin/effect/permission"
-import type { PushHooks } from "@opencode/plugin/effect/push"
+import type { AISDKHooks } from "@mcode/plugin/effect/aisdk"
+import type { SessionHooks, SessionRequestMessage } from "@mcode/plugin/effect/session"
+import type { ShellHooks } from "@mcode/plugin/effect/shell"
+import type { ToolFailures, ToolHooks } from "@mcode/plugin/effect/tool"
+import type { ModelHookOptions } from "@mcode/plugin/effect/registration"
+import type { PermissionHooks } from "@mcode/plugin/effect/permission"
+import type { PushHooks } from "@mcode/plugin/effect/push"
 import { Context, Effect, Layer, Scope } from "effect"
-import { makeLocationNode } from "@opencode/util/effect/app-node"
+import { makeLocationNode } from "@mcode/util/effect/app-node"
 import { SessionHookMessage } from "../session/hook-message.js"
 import { State } from "../state.js"
 
@@ -64,7 +64,7 @@ export interface Interface {
   ) => Effect.Effect<Domains[Domain][Name], Failures[Domain][Name]>
 }
 
-export class Service extends Context.Service<Service, Interface>()("@opencode/PluginHooks") {}
+export class Service extends Context.Service<Service, Interface>()("@mcode/PluginHooks") {}
 
 const layer = Layer.effect(
   Service,
@@ -96,7 +96,7 @@ const layer = Layer.effect(
         if (entry.options?.providerID !== undefined && entry.options.providerID !== eventProviderID(event)) continue
         const result: Effect.Effect<void, Failures[typeof domain][typeof name]> = entry.callback(event)
         yield* result
-        // The next plugin sees `providerMetadata` too, even if this one rebuilt messages with `@opencode/ai` constructors.
+        // The next plugin sees `providerMetadata` too, even if this one rebuilt messages with `@mcode/ai` constructors.
         // Only objects carrying `native` change; the rest keep their identity.
         if (domain === "session" && MESSAGE_HOOKS.has(name)) {
           const hooked = event as { messages: Array<SessionRequestMessage> }

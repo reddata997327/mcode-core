@@ -4,22 +4,22 @@ import {
   mainOnlyModule,
   type PluginModule,
   type Entry,
-} from "@opencode/plugin/gui/host"
+} from "@mcode/plugin/gui/host"
 
 // Plugin bundles share the host's module instances, so tokens, contexts and schemas they import are the same objects
 // the host checks against. In a window, the main SDK's name resolves to the window SDK.
 const modules = {
   effect: () => import("effect"),
-  "@opencode/plugin/gui": () => import("@opencode/plugin/gui"),
-  "@opencode/plugin/gui/main": () => import("@opencode/plugin/gui"),
-  "@opencode/plugin/gui/file": () => import("@opencode/plugin/gui/file"),
-  "@opencode/plugin/gui/review": () => import("@opencode/plugin/gui/review"),
-  "@opencode/plugin/gui/browser": () => import("@opencode/plugin/gui/browser"),
-  "@opencode/plugin/rpc": () => import("@opencode/plugin/rpc"),
-  "@opencode/schema/rpc": () => import("@opencode/schema/rpc"),
-  "@opencode/client": () => import("@opencode/client"),
-  "@opencode/client/effect": () => import("@opencode/client/effect"),
-  "@opencode/client/solid": () => import("@opencode/client/solid"),
+  "@mcode/plugin/gui": () => import("@mcode/plugin/gui"),
+  "@mcode/plugin/gui/main": () => import("@mcode/plugin/gui"),
+  "@mcode/plugin/gui/file": () => import("@mcode/plugin/gui/file"),
+  "@mcode/plugin/gui/review": () => import("@mcode/plugin/gui/review"),
+  "@mcode/plugin/gui/browser": () => import("@mcode/plugin/gui/browser"),
+  "@mcode/plugin/rpc": () => import("@mcode/plugin/rpc"),
+  "@mcode/schema/rpc": () => import("@mcode/schema/rpc"),
+  "@mcode/client": () => import("@mcode/client"),
+  "@mcode/client/effect": () => import("@mcode/client/effect"),
+  "@mcode/client/solid": () => import("@mcode/client/solid"),
   "solid-js": () => import("solid-js"),
   "solid-js/web": () => import("solid-js/web"),
   "solid-js/store": () => import("solid-js/store"),

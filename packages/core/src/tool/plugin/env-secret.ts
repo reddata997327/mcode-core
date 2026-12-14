@@ -1,8 +1,8 @@
 export * as EnvSecretTool from "./env-secret.js"
 
-import { ToolFailure } from "@opencode/ai/effect"
-import type { Context } from "@opencode/plugin/effect/plugin"
-import { Tool } from "@opencode/schema/tool"
+import { ToolFailure } from "@mcode/ai/effect"
+import type { Context } from "@mcode/plugin/effect/plugin"
+import { Tool } from "@mcode/schema/tool"
 import { Effect, Schema } from "effect"
 import { EnvSecret } from "../../env-secret.js"
 import type { EnvSecretRedact } from "../../env-secret/redact.js"

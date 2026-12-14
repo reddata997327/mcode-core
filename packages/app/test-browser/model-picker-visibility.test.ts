@@ -33,9 +33,9 @@ Bun.plugin({
 
 const { MemoryRouter, Route } = await import("@solidjs/router")
 
-const { DialogProvider, useDialog } = await import("@opencode/ui/context/dialog")
+const { DialogProvider, useDialog } = await import("@mcode/ui/context/dialog")
 
-const { ThemeProvider } = await import("@opencode/ui/theme/context")
+const { ThemeProvider } = await import("@mcode/ui/theme/context")
 
 const { createMemoryStorage, DialogLabRuntime } = await import("@/lab/dialog-runtime")
 
@@ -70,7 +70,7 @@ function makeModel(input: {
     api: {
       id: input.id,
       url: `https://api.${input.providerID}.example/v1`,
-      npm: `@opencode/ai/providers/${input.providerID}`,
+      npm: `@mcode/ai/providers/${input.providerID}`,
     },
     name: input.name,
     family: input.id,

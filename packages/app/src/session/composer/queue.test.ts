@@ -1,6 +1,6 @@
 import { describe, expect, test } from "bun:test"
-import type { SessionInboxInfo } from "@opencode/client/promise"
-import { Session } from "@opencode/schema/session"
+import type { SessionInboxInfo } from "@mcode/client/promise"
+import { Session } from "@mcode/schema/session"
 import { extractPromptFromMessage } from "@/composer/prompt"
 import { blobDataUrl, setMediaBlobLoader } from "@/runtime/persistence/drafts"
 import { buildPromptRequest } from "@/composer/request"

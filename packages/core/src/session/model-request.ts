@@ -16,7 +16,7 @@ import {
   UserMessage,
   TextPart,
   type StreamOptions,
-} from "@opencode/ai/effect"
+} from "@mcode/ai/effect"
 import type {
   SessionCompaction,
   SessionContext,
@@ -24,13 +24,13 @@ import type {
   SessionRequest,
   SessionRequestKind,
   SessionTitle,
-} from "@opencode/plugin/effect/session"
-import type { Agent } from "@opencode/schema/agent"
-import type { Model } from "@opencode/schema/model"
-import type { Content } from "@opencode/schema/tool"
+} from "@mcode/plugin/effect/session"
+import type { Agent } from "@mcode/schema/agent"
+import type { Model } from "@mcode/schema/model"
+import type { Content } from "@mcode/schema/tool"
 import { Cause, Context, Effect, Layer, Option, Result, Stream } from "effect"
 import { HttpClientRequest, HttpClientResponse } from "effect/http"
-import { makeLocationNode } from "@opencode/util/effect/app-node"
+import { makeLocationNode } from "@mcode/util/effect/app-node"
 import { App } from "../app.js"
 import { Flag } from "../flag.js"
 import { Instructions } from "../instructions/index.js"
@@ -438,7 +438,7 @@ export interface Interface {
   readonly title: (input: Input) => Effect.Effect<Prepared<SessionTitle>>
 }
 
-export class Service extends Context.Service<Service, Interface>()("@opencode/SessionModelRequest") {}
+export class Service extends Context.Service<Service, Interface>()("@mcode/SessionModelRequest") {}
 
 const replaceCodeModeParallel = (system: Array<SystemPart>): Array<SystemPart> => {
   const first = system[0]

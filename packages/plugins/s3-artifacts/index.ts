@@ -1,5 +1,5 @@
-import { Plugin } from "@opencode/plugin"
-import type { ArtifactFile, ArtifactPublishInput } from "@opencode/plugin/promise/artifact"
+import { Plugin } from "@mcode/plugin"
+import type { ArtifactFile, ArtifactPublishInput } from "@mcode/plugin/promise/artifact"
 import { marked } from "marked"
 import { createHash, createHmac } from "node:crypto"
 import { readFile } from "node:fs/promises"

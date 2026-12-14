@@ -1,6 +1,6 @@
 export * as ConfigIdentityPlugin from "./identity.js"
 
-import { define } from "@opencode/plugin/effect/plugin"
+import { define } from "@mcode/plugin/effect/plugin"
 import { Effect } from "effect"
 import { FetchHttpClient } from "effect/http"
 import { Config } from "../../config.js"

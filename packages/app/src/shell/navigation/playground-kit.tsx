@@ -1,4 +1,4 @@
-import type { SessionInfo } from "@opencode/client/promise"
+import type { SessionInfo } from "@mcode/client/promise"
 import { createMemoryHistory, MemoryRouter, Route } from "@solidjs/router"
 import { createSignal, Show, type JSX } from "solid-js"
 import {
@@ -10,7 +10,7 @@ import {
   LAB_SERVER,
 } from "@/lab/dialog-runtime"
 import type { LabArgs } from "@/lab/catalog"
-import type { ProjectAvatarVariant } from "@opencode/ui/project-avatar"
+import type { ProjectAvatarVariant } from "@mcode/ui/project-avatar"
 import type { Platform } from "@/runtime/platform/platform"
 import { ServerConnection } from "@/runtime/server/registry"
 import { SettingsSurfaceProvider } from "@/settings/surface"

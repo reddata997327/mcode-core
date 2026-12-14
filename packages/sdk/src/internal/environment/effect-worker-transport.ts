@@ -1,9 +1,9 @@
-import type { EnvironmentDriver } from "@opencode/core/environment/driver"
-import type { Link } from "@opencode/core/machine/link"
-import { WorkerClient } from "@opencode/core/machine/worker-client"
-import type { WorkspaceProvider } from "@opencode/core/workspace/provider"
-import type { Environment } from "@opencode/schema/environment"
-import type { Workspace } from "@opencode/schema/workspace"
+import type { EnvironmentDriver } from "@mcode/core/environment/driver"
+import type { Link } from "@mcode/core/machine/link"
+import { WorkerClient } from "@mcode/core/machine/worker-client"
+import type { WorkspaceProvider } from "@mcode/core/workspace/provider"
+import type { Environment } from "@mcode/schema/environment"
+import type { Workspace } from "@mcode/schema/workspace"
 import type { Effect, Scope } from "effect"
 
 export type WebSocketLike = WorkerClient.WebSocketLike

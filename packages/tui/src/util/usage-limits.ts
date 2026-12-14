@@ -1,5 +1,5 @@
-import type { UsageLimitsBudget, UsageLimitsInfo } from "@opencode/client"
-import type { GoRefusal } from "@opencode/schema/go-refusal"
+import type { UsageLimitsBudget, UsageLimitsInfo } from "@mcode/client"
+import type { GoRefusal } from "@mcode/schema/go-refusal"
 
 /** A model as the usage limits read it: its OpenCode IDs, its price and context window, and its provider. */
 export type LimitedModel = {

@@ -1,5 +1,5 @@
-import type { ChangeKind } from "@opencode/plugin/gui/review"
-import type { FileNode } from "@opencode/plugin/gui"
+import type { ChangeKind } from "@mcode/plugin/gui/review"
+import type { FileNode } from "@mcode/plugin/gui"
 import {
   buildGitStatusMap,
   buildKindsStatus,

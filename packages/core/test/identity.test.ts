@@ -1,24 +1,24 @@
 import { describe, expect } from "bun:test"
 import path from "node:path"
-import { Document, Info } from "@opencode/schema/config"
-import { Config } from "@opencode/core/config"
-import { ConfigIdentityPlugin } from "@opencode/core/config/plugin/identity"
-import { ConfigProviderPlugin } from "@opencode/core/config/plugin/provider"
-import { Credential } from "@opencode/core/credential"
-import { Identity } from "@opencode/core/identity"
-import { Integration } from "@opencode/core/integration"
-import { Model } from "@opencode/core/model"
-import { ModelResolver } from "@opencode/core/model-resolver"
-import { Plugin } from "@opencode/core/plugin"
-import { PluginHost } from "@opencode/core/plugin/host"
-import { Provider } from "@opencode/core/provider"
-import { SessionRunnerModel } from "@opencode/core/session/runner/model"
-import { SessionSchema } from "@opencode/core/session/schema"
-import { Location } from "@opencode/core/location"
-import { Project } from "@opencode/core/project"
-import { AbsolutePath } from "@opencode/core/schema"
-import { Money } from "@opencode/schema/money"
-import { AI, ai } from "@opencode/ai/effect"
+import { Document, Info } from "@mcode/schema/config"
+import { Config } from "@mcode/core/config"
+import { ConfigIdentityPlugin } from "@mcode/core/config/plugin/identity"
+import { ConfigProviderPlugin } from "@mcode/core/config/plugin/provider"
+import { Credential } from "@mcode/core/credential"
+import { Identity } from "@mcode/core/identity"
+import { Integration } from "@mcode/core/integration"
+import { Model } from "@mcode/core/model"
+import { ModelResolver } from "@mcode/core/model-resolver"
+import { Plugin } from "@mcode/core/plugin"
+import { PluginHost } from "@mcode/core/plugin/host"
+import { Provider } from "@mcode/core/provider"
+import { SessionRunnerModel } from "@mcode/core/session/runner/model"
+import { SessionSchema } from "@mcode/core/session/schema"
+import { Location } from "@mcode/core/location"
+import { Project } from "@mcode/core/project"
+import { AbsolutePath } from "@mcode/core/schema"
+import { Money } from "@mcode/schema/money"
+import { AI, ai } from "@mcode/ai/effect"
 import { DateTime, Effect, Exit, Schedule, Schema } from "effect"
 import { identityProvider, seconds } from "./fixture/oidc"
 import { tmpdir } from "./fixture/tmpdir"
@@ -72,7 +72,7 @@ const oidc = (issuer: string, fields: Record<string, unknown> = {}) => ({
     acme: { type: "oidc", name: "Acme SSO", issuer, client_id: "opencode", scope: "openid offline_access", ...fields },
   },
   providers: {
-    "acme-ai": { name: "Acme AI", package: "@opencode/ai/providers/openai-compatible", identity: "acme" },
+    "acme-ai": { name: "Acme AI", package: "@mcode/ai/providers/openai-compatible", identity: "acme" },
   },
 })
 
@@ -121,7 +121,7 @@ describe("Identity", () => {
       editor.method.update({ integrationID: gateway, method: { type: "key", label: "API key" } })
     })
     yield* configure(oidc(issuer), {
-      providers: { gateway: { package: "@opencode/ai/providers/openai-compatible", identity: "acme" } },
+      providers: { gateway: { package: "@mcode/ai/providers/openai-compatible", identity: "acme" } },
     })
   })
   const connections = Effect.fn(function* (id: Integration.ID) {
@@ -168,7 +168,7 @@ describe("Identity", () => {
         identities: oidc(idp.issuer).identities,
         providers: {
           portkey: {
-            package: "@opencode/ai/providers/openai-compatible",
+            package: "@mcode/ai/providers/openai-compatible",
             settings: { baseURL: `${gatewayServer.url.origin}/v1` },
             headers: { "x-portkey-api-key": "{identity:acme}" },
             identity: "acme",

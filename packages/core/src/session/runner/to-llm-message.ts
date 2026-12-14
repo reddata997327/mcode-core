@@ -8,10 +8,10 @@ import {
   type MediaPart,
   type NativeMetadata,
   TextPart,
-} from "@opencode/ai/effect"
-import type { Credential } from "@opencode/schema/credential"
-import type { Model } from "@opencode/schema/model"
-import { getFilename } from "@opencode/util/path"
+} from "@mcode/ai/effect"
+import type { Credential } from "@mcode/schema/credential"
+import type { Model } from "@mcode/schema/model"
+import { getFilename } from "@mcode/util/path"
 import { Option, Schema } from "effect"
 import { extension } from "mime-types"
 import path from "path"
@@ -22,7 +22,7 @@ import { SessionCompactionBackground } from "../compaction-background.js"
 import { SessionCompactionSubagents } from "../compaction-subagents.js"
 import { SessionHistory } from "../history.js"
 import { SessionRecentText } from "../recent-text.js"
-import type { FileAttachment } from "@opencode/schema/prompt"
+import type { FileAttachment } from "@mcode/schema/prompt"
 
 const imageMimes = new Set(["image/png", "image/jpeg", "image/gif", "image/webp"])
 
@@ -418,7 +418,7 @@ function toLLMMessage(
   }
 }
 
-/** Translate projected Session history into canonical @opencode/ai context. */
+/** Translate projected Session history into canonical @mcode/ai context. */
 export const toLLMMessages = (
   messages: readonly SessionMessage.Info[],
   model: Model.Ref,

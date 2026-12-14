@@ -1,4 +1,4 @@
-import { useDialog } from "@opencode/ui/context/dialog"
+import { useDialog } from "@mcode/ui/context/dialog"
 import { createEffect, Show } from "solid-js"
 import { useData } from "@/runtime/server/current"
 import { DialogUsage } from "@/usage/dialog"

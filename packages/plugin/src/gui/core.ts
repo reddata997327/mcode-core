@@ -1,4 +1,4 @@
-import type { OpenCodeClient } from "@opencode/client/promise"
+import type { OpenCodeClient } from "@mcode/client/promise"
 import type { Schema } from "effect"
 
 /**

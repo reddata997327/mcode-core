@@ -1,4 +1,4 @@
-import { useI18n } from "@opencode/ui/context/i18n"
+import { useI18n } from "@mcode/ui/context/i18n"
 import { createEffect, createMemo, onCleanup } from "solid-js"
 import { createImagePreview } from "../components/image-preview"
 import { createMarkdownImages } from "../components/markdown-image"

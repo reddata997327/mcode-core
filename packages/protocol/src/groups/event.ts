@@ -1,8 +1,8 @@
-import { Space } from "@opencode/schema/space"
-import { Event } from "@opencode/schema/event"
-import { EventManifest } from "@opencode/schema/event-manifest"
-import { Location } from "@opencode/schema/location"
-import type { Definition } from "@opencode/schema/event"
+import { Space } from "@mcode/schema/space"
+import { Event } from "@mcode/schema/event"
+import { EventManifest } from "@mcode/schema/event-manifest"
+import { Location } from "@mcode/schema/location"
+import type { Definition } from "@mcode/schema/event"
 import { Schema } from "effect"
 import { HttpApiEndpoint, HttpApiGroup, HttpApiSchema, OpenApi } from "effect/http-api"
 

@@ -1,4 +1,4 @@
-import type { JsonValue, SessionMessageAssistant } from "@opencode/client/promise"
+import type { JsonValue, SessionMessageAssistant } from "@mcode/client/promise"
 import { createEffect, createSignal } from "solid-js"
 import { CurrentSessionProviders } from "../lab/current-session-lab"
 import { LAB_TIME } from "../lab/current-session-fixtures"

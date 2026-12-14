@@ -1,16 +1,16 @@
 export * as EmbeddedHost from "./host"
 
-import { Automation } from "@opencode/core/automation"
-import { Instance } from "@opencode/core/instance/service"
-import { SdkPlugins } from "@opencode/core/plugin/sdk"
-import type { Plugin } from "@opencode/plugin/effect/plugin"
-import { Session } from "@opencode/core/session"
-import { Workspace } from "@opencode/core/workspace"
-import { WorkspaceDriver } from "@opencode/core/workspace/driver"
-import { ServerFetch } from "@opencode/server/fetch"
-import { createEmbeddedRoutes } from "@opencode/server/routes"
-import type { AppOptions, ServerOptions } from "@opencode/server/options"
-import type { LayerNode } from "@opencode/util/effect/layer-node"
+import { Automation } from "@mcode/core/automation"
+import { Instance } from "@mcode/core/instance/service"
+import { SdkPlugins } from "@mcode/core/plugin/sdk"
+import type { Plugin } from "@mcode/plugin/effect/plugin"
+import { Session } from "@mcode/core/session"
+import { Workspace } from "@mcode/core/workspace"
+import { WorkspaceDriver } from "@mcode/core/workspace/driver"
+import { ServerFetch } from "@mcode/server/fetch"
+import { createEmbeddedRoutes } from "@mcode/server/routes"
+import type { AppOptions, ServerOptions } from "@mcode/server/options"
+import type { LayerNode } from "@mcode/util/effect/layer-node"
 import { Context, Effect, Layer, ManagedRuntime, Scope } from "effect"
 import { Base64 } from "effect/encoding"
 import { layer, type LogOptions } from "../logging"
@@ -22,7 +22,7 @@ export interface CreateOptions<R = never> extends AppOptions {
   readonly plugins?: ReadonlyArray<Plugin>
   /**
    * Drivers for remote workspaces, by the provider name `workspace.create` and `workspace.attach` take. Build each with
-   * `WorkspaceDriver.make` from `@opencode/sdk/effect`.
+   * `WorkspaceDriver.make` from `@mcode/sdk/effect`.
    */
   readonly workspaceProviders?: Readonly<Record<string, WorkspaceDriver.Interface>>
   readonly instances?: SdkInstances.Options<R>

@@ -1,5 +1,5 @@
-import { AI, AIError, isContextOverflow, isRetryable } from "@opencode/ai"
-import { openai } from "@opencode/ai/providers"
+import { AI, AIError, isContextOverflow, isRetryable } from "@mcode/ai"
+import { openai } from "@mcode/ai/providers"
 
 export async function main(fetch?: typeof globalThis.fetch) {
   const ai = AI.make({ fetch })

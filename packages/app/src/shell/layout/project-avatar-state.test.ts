@@ -1,8 +1,8 @@
 import { afterEach, describe, expect, test } from "bun:test"
 import { createEffect, createMemo, createRoot } from "solid-js"
 import { createStore } from "solid-js/store"
-import { OpenCode, type PermissionRequest, type SessionInfo } from "@opencode/client/promise"
-import { createData, type CreateDataInput } from "@opencode/client/solid"
+import { OpenCode, type PermissionRequest, type SessionInfo } from "@mcode/client/promise"
+import { createData, type CreateDataInput } from "@mcode/client/solid"
 import { sessionRequests, sessionStatus } from "./project-avatar-state"
 
 const LOCATION = { directory: "/project" }

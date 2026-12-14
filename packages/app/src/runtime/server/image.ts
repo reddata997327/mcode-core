@@ -1,5 +1,5 @@
-import { getDirectory, getFilename, isMachinePath } from "@opencode/util/path"
-import type { OpenCodeClient } from "@opencode/client/promise"
+import { getDirectory, getFilename, isMachinePath } from "@mcode/util/path"
+import type { OpenCodeClient } from "@mcode/client/promise"
 import { Predicate } from "effect"
 
 const imageTypes = new Map([

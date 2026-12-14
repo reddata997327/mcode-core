@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test"
-import type { ConfigEntry } from "@opencode/client/promise"
+import type { ConfigEntry } from "@mcode/client/promise"
 import { createRoot, createSignal } from "solid-js"
 import { createAgentModelSelection, extractGlobalAgentModels, parseAgentModelRef } from "./agent-models"
 

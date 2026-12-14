@@ -1,16 +1,16 @@
-import type { PluginInfo } from "@opencode/client"
-import { Button } from "@opencode/ui/button"
-import { Dialog, DialogBody, DialogHeader, DialogTitleGroup } from "@opencode/ui/dialog"
-import { ErrorDetails } from "@opencode/ui/error-details"
-import { Icon } from "@opencode/ui/icon"
-import { Loader } from "@opencode/ui/loader"
-import { createMcpSignIn, type McpSignInFailure } from "@opencode/ui/mcp-sign-in"
-import { MenuScroll } from "@opencode/ui/menu-scroll"
-import { RedirectPasteForm } from "@opencode/ui/redirect-paste"
-import { Switch } from "@opencode/ui/switch"
-import { showToast } from "@opencode/ui/toast"
-import { Tooltip } from "@opencode/ui/tooltip"
-import { TruncatedText } from "@opencode/ui/truncated-text"
+import type { PluginInfo } from "@mcode/client"
+import { Button } from "@mcode/ui/button"
+import { Dialog, DialogBody, DialogHeader, DialogTitleGroup } from "@mcode/ui/dialog"
+import { ErrorDetails } from "@mcode/ui/error-details"
+import { Icon } from "@mcode/ui/icon"
+import { Loader } from "@mcode/ui/loader"
+import { createMcpSignIn, type McpSignInFailure } from "@mcode/ui/mcp-sign-in"
+import { MenuScroll } from "@mcode/ui/menu-scroll"
+import { RedirectPasteForm } from "@mcode/ui/redirect-paste"
+import { Switch } from "@mcode/ui/switch"
+import { showToast } from "@mcode/ui/toast"
+import { Tooltip } from "@mcode/ui/tooltip"
+import { TruncatedText } from "@mcode/ui/truncated-text"
 import {
   children,
   createMemo,
@@ -26,9 +26,9 @@ import {
   type JSX,
 } from "solid-js"
 import { createStore } from "solid-js/store"
-import { createKeyed, useDrawer, usePlugin, type MountedSession, type ServerRef } from "@opencode/plugin/gui"
+import { createKeyed, useDrawer, usePlugin, type MountedSession, type ServerRef } from "@mcode/plugin/gui"
 import { globalConfigDirectory, serviceConfigFile } from "./config-file"
-import { builtinContext } from "@opencode/plugin/gui/builtin"
+import { builtinContext } from "@mcode/plugin/gui/builtin"
 import { createFlyoutMotion } from "./flyout-motion"
 import {
   configActionView,

@@ -1,9 +1,9 @@
-import { Artifact } from "@opencode/core/artifact"
-import { Database } from "@opencode/core/database/database"
-import { Location } from "@opencode/core/location"
-import { LocationServiceMap } from "@opencode/core/location-service-map"
-import { AbsolutePath } from "@opencode/core/schema"
-import { Session } from "@opencode/core/session"
+import { Artifact } from "@mcode/core/artifact"
+import { Database } from "@mcode/core/database/database"
+import { Location } from "@mcode/core/location"
+import { LocationServiceMap } from "@mcode/core/location-service-map"
+import { AbsolutePath } from "@mcode/core/schema"
+import { Session } from "@mcode/core/session"
 import {
   ArtifactNotFoundError,
   FileNotFoundError,
@@ -11,7 +11,7 @@ import {
   InvalidRequestError,
   ProviderNotFoundError,
   ServiceUnavailableError,
-} from "@opencode/protocol/errors"
+} from "@mcode/protocol/errors"
 import { Effect } from "effect"
 import { type HttpServerRequest, HttpServerResponse } from "effect/http"
 import { HttpApiSchema } from "effect/http-api"

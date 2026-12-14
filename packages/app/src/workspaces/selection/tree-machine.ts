@@ -1,4 +1,4 @@
-import { getFilename } from "@opencode/util/path"
+import { getFilename } from "@mcode/util/path"
 import {
   pickerFileSearchQuery,
   pickerParent,

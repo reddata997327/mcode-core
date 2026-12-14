@@ -1,5 +1,5 @@
-import { isMachinePath, parsePathLineSuffix } from "@opencode/util/path"
-import type { Files, LineRange } from "@opencode/plugin/gui"
+import { isMachinePath, parsePathLineSuffix } from "@mcode/util/path"
+import type { Files, LineRange } from "@mcode/plugin/gui"
 
 export type ParsedFileLink = {
   /** The normalized path: absolute, or relative with any leading `../` kept. */

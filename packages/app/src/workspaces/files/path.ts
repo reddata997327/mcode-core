@@ -1,4 +1,4 @@
-import { isMachinePath, parseMachinePath } from "@opencode/util/path"
+import { isMachinePath, parseMachinePath } from "@mcode/util/path"
 
 export function stripFileProtocol(input: string) {
   if (!input.startsWith("file://")) return input

@@ -197,7 +197,7 @@ export function DocsSamples(props: {
                 {
                   [
                     "curl -fsSL https://opencode.ai/v2/install | bash",
-                    "npm install -g @opencode/cli",
+                    "npm install -g @mcode/cli",
                     "brew install anomalyco/tap/opencode-v2",
                   ][tab()]
                 }
@@ -207,7 +207,7 @@ export function DocsSamples(props: {
                 text={
                   [
                     "curl -fsSL https://opencode.ai/v2/install | bash",
-                    "npm install -g @opencode/cli",
+                    "npm install -g @mcode/cli",
                     "brew install anomalyco/tap/opencode-v2",
                   ][tab()]
                 }
@@ -741,7 +741,7 @@ export const docsSampleSections = [
 ] as const satisfies readonly { id: string; title: string; source: string; components: readonly DocsVariantKey[] }[]
 
 const countLines = [
-  'import { tool } from "@opencode-ai/plugin"',
+  'import { tool } from "@mcode/plugin"',
   "",
   "export default tool({",
   '  description: "Count lines in a file",',

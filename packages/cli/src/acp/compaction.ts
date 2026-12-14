@@ -1,7 +1,7 @@
 import type { SessionUpdate } from "@agentclientprotocol/sdk"
-import type { OpenCodeEvent } from "@opencode/client/effect"
-import type { SessionError } from "@opencode/schema/session-error"
-import { SessionMessage } from "@opencode/schema/session-message"
+import type { OpenCodeEvent } from "@mcode/client/effect"
+import type { SessionError } from "@mcode/schema/session-error"
+import { SessionMessage } from "@mcode/schema/session-message"
 
 const MarkerMeta = "opencode/compaction"
 

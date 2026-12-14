@@ -1,18 +1,18 @@
 import { ServerAuth } from "../auth"
-import { UnauthorizedError } from "@opencode/protocol/errors"
-import { Authorization } from "@opencode/protocol/middleware/authorization"
-export { Authorization } from "@opencode/protocol/middleware/authorization"
-import { PTY_CONNECT_PATH, PTY_CONNECT_TICKET_QUERY } from "@opencode/protocol/groups/pty"
-import { PERSISTENT_PTY_CONNECT_PATH } from "@opencode/protocol/groups/persistent-pty"
-import { MCP_CLIENT_PATH } from "@opencode/protocol/groups/mcp"
-import { BROWSER_TUNNEL_PATH, hasBrowserTunnelUpgrade } from "@opencode/protocol/groups/experimental/browser-tunnel"
+import { UnauthorizedError } from "@mcode/protocol/errors"
+import { Authorization } from "@mcode/protocol/middleware/authorization"
+export { Authorization } from "@mcode/protocol/middleware/authorization"
+import { PTY_CONNECT_PATH, PTY_CONNECT_TICKET_QUERY } from "@mcode/protocol/groups/pty"
+import { PERSISTENT_PTY_CONNECT_PATH } from "@mcode/protocol/groups/persistent-pty"
+import { MCP_CLIENT_PATH } from "@mcode/protocol/groups/mcp"
+import { BROWSER_TUNNEL_PATH, hasBrowserTunnelUpgrade } from "@mcode/protocol/groups/experimental/browser-tunnel"
 import {
   isWebSocketUpgrade,
   MACHINE_FILE_READ_PATH,
   MACHINE_FILE_TICKET_QUERY,
   MACHINE_LINK_PATH,
-} from "@opencode/protocol/groups/machine"
-import { PAIRING_CONNECT_PATH } from "@opencode/protocol/groups/server"
+} from "@mcode/protocol/groups/machine"
+import { PAIRING_CONNECT_PATH } from "@mcode/protocol/groups/server"
 import { Effect, Layer, Redacted } from "effect"
 import { Base64 } from "effect/encoding"
 import { HttpEffect, HttpRouter, HttpServerRequest, HttpServerResponse } from "effect/http"

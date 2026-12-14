@@ -1,7 +1,7 @@
 import { createSignal, For, onCleanup, onMount, Show } from "solid-js"
-import { FileIcon } from "@opencode/ui/file-icon"
-import { Icon } from "@opencode/ui/icon"
-import { getFilenameTruncated } from "@opencode/util/path"
+import { FileIcon } from "@mcode/ui/file-icon"
+import { Icon } from "@mcode/ui/icon"
+import { getFilenameTruncated } from "@mcode/util/path"
 import type { SessionUserComment } from "../actions"
 import { commentSegments, selectionLabel } from "./user-message-quote-parts"
 

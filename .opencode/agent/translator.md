@@ -679,8 +679,8 @@ XDG_CONFIG_HOME
 ```text
 ../../../config.mjs
 @astrojs/starlight/components
-@opencode-ai/plugin
-@opencode-ai/sdk
+@mcode/plugin
+@mcode/sdk
 path
 shescape
 zod

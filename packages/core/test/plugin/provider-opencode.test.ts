@@ -1,37 +1,37 @@
 import { describe, expect } from "bun:test"
-import { AI, ai } from "@opencode/ai/effect"
-import { Document, Event, Info } from "@opencode/schema/config"
-import { ConfigPolicy } from "@opencode/schema/config/policy"
-import { Money } from "@opencode/schema/money"
+import { AI, ai } from "@mcode/ai/effect"
+import { Document, Event, Info } from "@mcode/schema/config"
+import { ConfigPolicy } from "@mcode/schema/config/policy"
+import { Money } from "@mcode/schema/money"
 import { Effect, Fiber, Layer, Random, Schema, Stream } from "effect"
 import { TestClock } from "effect/testing"
 import { HttpClient, HttpClientRequest, HttpClientResponse } from "effect/http"
-import { Agent } from "@opencode/core/agent"
-import { Artifact } from "@opencode/core/artifact"
-import { Tool } from "@opencode/core/tool"
-import { ConfigExperimental } from "@opencode/schema/config/experimental"
-import { App } from "@opencode/core/app"
-import { Bus } from "@opencode/core/bus"
-import { Config } from "@opencode/core/config"
-import { ConfigIntegration } from "@opencode/core/config/integration"
-import { ConfigPolicyPlugin } from "@opencode/core/config/plugin/policy"
-import { ManagedPolicy } from "@opencode/core/managed-policy"
-import { ConfigProviderPlugin } from "@opencode/core/config/plugin/provider"
-import { ConfigObservers } from "@opencode/core/config/plugin/observers"
-import { Credential } from "@opencode/core/credential"
-import { InstructionDiscovery } from "@opencode/core/instruction-discovery"
-import { Integration } from "@opencode/core/integration"
-import { Model } from "@opencode/core/model"
-import { ModelResolver } from "@opencode/core/model-resolver"
-import { Plugin } from "@opencode/core/plugin"
-import { PluginHooks } from "@opencode/core/plugin/hooks"
-import { PluginHost } from "@opencode/core/plugin/host"
-import { OpenAIPlugin } from "@opencode/core/plugin/provider/openai"
-import { OpencodePlugin } from "@opencode/core/plugin/provider/opencode"
-import { Provider } from "@opencode/core/provider"
-import { Session } from "@opencode/core/session"
-import { Skill } from "@opencode/core/skill"
-import { WebSearch } from "@opencode/core/websearch"
+import { Agent } from "@mcode/core/agent"
+import { Artifact } from "@mcode/core/artifact"
+import { Tool } from "@mcode/core/tool"
+import { ConfigExperimental } from "@mcode/schema/config/experimental"
+import { App } from "@mcode/core/app"
+import { Bus } from "@mcode/core/bus"
+import { Config } from "@mcode/core/config"
+import { ConfigIntegration } from "@mcode/core/config/integration"
+import { ConfigPolicyPlugin } from "@mcode/core/config/plugin/policy"
+import { ManagedPolicy } from "@mcode/core/managed-policy"
+import { ConfigProviderPlugin } from "@mcode/core/config/plugin/provider"
+import { ConfigObservers } from "@mcode/core/config/plugin/observers"
+import { Credential } from "@mcode/core/credential"
+import { InstructionDiscovery } from "@mcode/core/instruction-discovery"
+import { Integration } from "@mcode/core/integration"
+import { Model } from "@mcode/core/model"
+import { ModelResolver } from "@mcode/core/model-resolver"
+import { Plugin } from "@mcode/core/plugin"
+import { PluginHooks } from "@mcode/core/plugin/hooks"
+import { PluginHost } from "@mcode/core/plugin/host"
+import { OpenAIPlugin } from "@mcode/core/plugin/provider/openai"
+import { OpencodePlugin } from "@mcode/core/plugin/provider/opencode"
+import { Provider } from "@mcode/core/provider"
+import { Session } from "@mcode/core/session"
+import { Skill } from "@mcode/core/skill"
+import { WebSearch } from "@mcode/core/websearch"
 import { withEnv } from "../fixture/env"
 import { drain } from "../lib/clock"
 import { eventually } from "../lib/eventually"
@@ -489,11 +489,11 @@ describe("OpencodePlugin", () => {
           const integrations = yield* Integration.Service
           yield* providers.transform((editor) => {
             editor.update(Provider.ID.openai, (provider) => {
-              provider.package = "@opencode/ai/providers/openai"
+              provider.package = "@mcode/ai/providers/openai"
               provider.integrationID = Integration.ID.make("openai")
             })
             editor.models.update(Provider.ID.openai, Model.ID.make("api-model"), (model) => {
-              model.package = "@opencode/ai/providers/openai"
+              model.package = "@mcode/ai/providers/openai"
               model.settings = { baseURL: "https://upstream.example/v1" }
               model.variants = [
                 {
@@ -525,7 +525,7 @@ describe("OpencodePlugin", () => {
             canonical: "openai",
             name: "Remote",
             integrationID: "opencode",
-            package: "@opencode/ai/providers/openai-compatible",
+            package: "@mcode/ai/providers/openai-compatible",
             settings: { baseURL: `${server.url.origin}/v1`, custom: "value" },
             headers: { "x-org-id": "org" },
           })
@@ -542,7 +542,7 @@ describe("OpencodePlugin", () => {
             capabilities: { tools: true, input: ["text", "image"], output: ["text"] },
             cost: [{ input: 1, output: 2, cache: { read: 0.1, write: 0 } }],
             limit: { context: 1000, output: 100 },
-            package: "@opencode/ai/providers/openai-compatible",
+            package: "@mcode/ai/providers/openai-compatible",
             settings: { baseURL: `${server.url.origin}/v1`, custom: "value", temperature: 0.5 },
             headers: { "x-org-id": "org" },
           })
@@ -553,7 +553,7 @@ describe("OpencodePlugin", () => {
             provider: "openai",
           })
           const override = required(yield* models.get(Provider.ID.make("remote"), Model.ID.make("override")))
-          expect(override.package).toBe("@opencode/ai/providers/anthropic")
+          expect(override.package).toBe("@mcode/ai/providers/anthropic")
           expect(override.settings?.baseURL).toBe(`${server.url.origin}/anthropic`)
           expect(model.variants).toEqual([
             {
@@ -670,16 +670,16 @@ describe("OpencodePlugin", () => {
             },
           ])
           const gpt = required(yield* models.get(Provider.ID.make("remote"), Model.ID.make("gpt")))
-          expect(gpt.package).toBe("@opencode/ai/providers/openai")
+          expect(gpt.package).toBe("@mcode/ai/providers/openai")
           expect(gpt.variants).toEqual(reasoner.variants)
           const claude = required(yield* models.get(Provider.ID.make("remote"), Model.ID.make("claude-sonnet-4-5")))
-          expect(claude.package).toBe("@opencode/ai/providers/anthropic")
+          expect(claude.package).toBe("@mcode/ai/providers/anthropic")
           expect(claude.variants).toEqual([
             { id: Model.VariantID.make("high"), settings: { thinking: { type: "enabled", budgetTokens: 16_000 } } },
             { id: Model.VariantID.make("max"), settings: { thinking: { type: "enabled", budgetTokens: 31_999 } } },
           ])
           const gemini = required(yield* models.get(Provider.ID.make("remote"), Model.ID.make("gemini-3.1-pro")))
-          expect(gemini.package).toBe("@opencode/ai/providers/google")
+          expect(gemini.package).toBe("@mcode/ai/providers/google")
           expect(gemini.variants).toEqual([
             {
               id: Model.VariantID.make("low"),
@@ -691,7 +691,7 @@ describe("OpencodePlugin", () => {
             },
           ])
           const magistral = required(yield* models.get(Provider.ID.make("remote"), Model.ID.make("magistral-medium")))
-          expect(magistral.package).toBe("@opencode/ai/providers/mistral")
+          expect(magistral.package).toBe("@mcode/ai/providers/mistral")
           expect(magistral.variants).toEqual([
             { id: Model.VariantID.make("low"), settings: { reasoningEffort: "low" } },
             { id: Model.VariantID.make("high"), settings: { reasoningEffort: "high" } },
@@ -721,7 +721,7 @@ describe("OpencodePlugin", () => {
                     "gpt-transcribe": {
                       type: "transcription",
                       name: "GPT-Transcribe",
-                      package: "@opencode/ai/protocols/openai-transcription",
+                      package: "@mcode/ai/protocols/openai-transcription",
                       settings: { baseURL: `${origin}/inference/openai/v1` },
                     },
                   },
@@ -739,7 +739,7 @@ describe("OpencodePlugin", () => {
           // The models.dev catalog lists both voice models, at production's inference.
           yield* providers.transform((editor) => {
             editor.update(Provider.ID.opencode, (provider) => {
-              provider.package = "@opencode/ai/providers/openai-compatible"
+              provider.package = "@mcode/ai/providers/openai-compatible"
             })
             for (const id of ["gpt-live-1", "gpt-live-1.1"])
               editor.models.update(Provider.ID.opencode, Model.ID.make(id), (model) => {
@@ -2346,7 +2346,7 @@ describe("OpencodePlugin", () => {
         yield* catalog.transform((editor) => {
           editor.update(Provider.ID.opencode, (provider) => {
             provider.activation = "enabled"
-            provider.package = "@opencode/ai/providers/openai-compatible"
+            provider.package = "@mcode/ai/providers/openai-compatible"
           })
           editor.models.update(Provider.ID.opencode, Model.ID.make("chat"), (model) => {
             model.settings = {}

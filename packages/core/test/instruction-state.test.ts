@@ -1,26 +1,26 @@
 import { describe, expect } from "bun:test"
 import { and, asc, eq } from "drizzle-orm"
 import { Effect, Schema } from "effect"
-import { Database } from "@opencode/core/database/database"
-import { AppNodeBuilder } from "@opencode/core/effect/app-node-builder"
-import { LayerNode } from "@opencode/util/effect/layer-node"
-import { Bus } from "@opencode/core/bus"
-import { Event } from "@opencode/schema/event"
-import { EventTable } from "@opencode/core/event/sql"
-import { InstructionDiscovery } from "@opencode/core/instruction-discovery"
-import { Instructions } from "@opencode/core/instructions/index"
-import { Project } from "@opencode/core/project"
-import { ProjectTable } from "@opencode/core/project/sql"
-import { AbsolutePath } from "@opencode/core/schema"
-import { InstructionState } from "@opencode/core/session/instruction-state"
-import { SessionProjector } from "@opencode/core/session/projector"
-import { SessionSchema } from "@opencode/core/session/schema"
+import { Database } from "@mcode/core/database/database"
+import { AppNodeBuilder } from "@mcode/core/effect/app-node-builder"
+import { LayerNode } from "@mcode/util/effect/layer-node"
+import { Bus } from "@mcode/core/bus"
+import { Event } from "@mcode/schema/event"
+import { EventTable } from "@mcode/core/event/sql"
+import { InstructionDiscovery } from "@mcode/core/instruction-discovery"
+import { Instructions } from "@mcode/core/instructions/index"
+import { Project } from "@mcode/core/project"
+import { ProjectTable } from "@mcode/core/project/sql"
+import { AbsolutePath } from "@mcode/core/schema"
+import { InstructionState } from "@mcode/core/session/instruction-state"
+import { SessionProjector } from "@mcode/core/session/projector"
+import { SessionSchema } from "@mcode/core/session/schema"
 import {
   InstructionBlobTable,
   InstructionStateTable,
   SessionMessageTable,
   SessionTable,
-} from "@opencode/core/session/sql"
+} from "@mcode/core/session/sql"
 import { testEffect } from "./lib/effect"
 
 const it = testEffect(

@@ -1,4 +1,4 @@
-import type { UsageLimitsInfo } from "@opencode/client/promise"
+import type { UsageLimitsInfo } from "@mcode/client/promise"
 import { createMemoryHistory, MemoryRouter, Route } from "@solidjs/router"
 import { DialogLabRuntime, LAB_LOCKED_SERVER, LAB_SERVER } from "@/lab/dialog-runtime"
 import { ServerConnection } from "@/runtime/server/registry"

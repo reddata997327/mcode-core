@@ -1,6 +1,6 @@
 export * as ModelResolver from "./model-resolver.js"
 
-import { makeLocationNode } from "@opencode/util/effect/app-node"
+import { makeLocationNode } from "@mcode/util/effect/app-node"
 import {
   ai,
   type LanguageModel,
@@ -11,7 +11,7 @@ import {
   type VideoModel,
   AIError,
   ProviderID,
-} from "@opencode/ai/effect"
+} from "@mcode/ai/effect"
 import { Context, Effect, Layer, Schema, Struct } from "effect"
 import { AISDK } from "./aisdk.js"
 import { AISDKNative } from "./aisdk-native.js"
@@ -20,8 +20,8 @@ import { Identity } from "./identity.js"
 import { Integration } from "./integration.js"
 import { Capabilities, Compatibility, ID, Info, Model, Ref, VariantID } from "./model.js"
 import type { RuntimeInfo } from "./model.js"
-import { Npm } from "@opencode/util/npm"
-import { isRecord } from "@opencode/util/record"
+import { Npm } from "@mcode/util/npm"
+import { isRecord } from "@mcode/util/record"
 import { Provider } from "./provider.js"
 import { ProviderPackages } from "./provider-packages.js"
 
@@ -170,7 +170,7 @@ export interface Interface {
   readonly resolveSpeech: (ref: Ref) => Effect.Effect<SpeechModel | undefined, MediaError>
 }
 
-export class Service extends Context.Service<Service, Interface>()("@opencode/ModelResolver") {}
+export class Service extends Context.Service<Service, Interface>()("@mcode/ModelResolver") {}
 
 // Variant resolution adds request-local overlays without changing the committed model snapshot.
 export const withVariant = (
@@ -369,11 +369,11 @@ const defaultEncoding = (
 // Its models on other packages (Azure's Claude models on anthropic-compatible) would send them as provider options.
 const CONNECTION_SETTINGS: Record<string, { package: string; keys: ReadonlyArray<string> }> = {
   [Provider.ID.azure]: {
-    package: "@opencode/ai/providers/azure",
+    package: "@mcode/ai/providers/azure",
     keys: ["resourceName", "apiVersion", "useDeploymentBasedUrls"],
   },
-  [Provider.ID.googleVertex]: { package: "@opencode/ai/providers/google-vertex", keys: ["project", "location"] },
-  "cloudflare-workers-ai": { package: "@opencode/ai/providers/cloudflare-workers-ai", keys: ["accountId"] },
+  [Provider.ID.googleVertex]: { package: "@mcode/ai/providers/google-vertex", keys: ["project", "location"] },
+  "cloudflare-workers-ai": { package: "@mcode/ai/providers/cloudflare-workers-ai", keys: ["accountId"] },
 }
 
 const foreignConnectionKeys = (model: RuntimeInfo, specifier: string) => {
@@ -418,7 +418,7 @@ type MediaModel = ImageModel | VideoModel | DecisionModel | TranscriptionModel |
 // models.dev and Console name a transcription model's wire protocol instead of a provider package. The generic entrypoint
 // serves that protocol on any host at the model's base URL.
 const transcriptionEntrypoints: ReadonlyMap<string, string> = new Map([
-  ["@opencode/ai/protocols/openai-transcription", "@opencode/ai/providers/openai-compatible/transcriptions"],
+  ["@mcode/ai/protocols/openai-transcription", "@mcode/ai/providers/openai-compatible/transcriptions"],
 ])
 
 /**
@@ -671,8 +671,8 @@ export const layer = Layer.effect(
       if (!found) return undefined
       const entrypoint = kind === "transcription" ? transcriptionEntrypoints.get(found.package ?? "") : undefined
       const info = entrypoint ? { ...found, package: entrypoint } : found
-      // `@opencode/ai` exports no protocol modules, so a protocol without an entrypoint can't be loaded.
-      if (info.package?.startsWith("@opencode/ai/protocols/")) return yield* unsupported(info)
+      // `@mcode/ai` exports no protocol modules, so a protocol without an entrypoint can't be loaded.
+      if (info.package?.startsWith("@mcode/ai/protocols/")) return yield* unsupported(info)
       const { provider, credential, runtimeInfo } = yield* prepare(info, ref.variant)
       // Same no-key rule as chat in `load`.
       const keyless =

@@ -1,5 +1,5 @@
-import type { SkillApi } from "@opencode/client/promise/api"
-import type { Skill } from "@opencode/schema/skill"
+import type { SkillApi } from "@mcode/client/promise/api"
+import type { Skill } from "@mcode/schema/skill"
 import type { Types } from "effect"
 import type { Transform } from "./registration.js"
 

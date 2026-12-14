@@ -1,4 +1,4 @@
-import type { JsonValue, SessionMessageAssistant, SessionMessageInfo } from "@opencode/client/promise"
+import type { JsonValue, SessionMessageAssistant, SessionMessageInfo } from "@mcode/client/promise"
 import { labTool } from "../lab/current-session-scenarios"
 import { timelinePresets, type TimelineDetail } from "./detail"
 

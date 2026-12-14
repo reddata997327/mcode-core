@@ -1,5 +1,5 @@
 {
-  "name": "@opencode/session-ui",
+  "name": "@mcode/session-ui",
   "version": "2.5.1",
   "private": true,
   "type": "module",
@@ -75,11 +75,11 @@
   "dependencies": {
     "@kitlangton/solid-motion": "0.2.2",
     "@kobalte/core": "catalog:",
-    "@opencode/client": "workspace:*",
-    "@opencode/patchmark": "workspace:*",
-    "@opencode/schema": "workspace:*",
-    "@opencode/ui": "workspace:*",
-    "@opencode/util": "workspace:*",
+    "@mcode/client": "workspace:*",
+    "@mcode/patchmark": "workspace:*",
+    "@mcode/schema": "workspace:*",
+    "@mcode/ui": "workspace:*",
+    "@mcode/util": "workspace:*",
     "@pierre/diffs": "catalog:",
     "@pierre/highlights": "catalog:",
     "@solid-primitives/event-listener": "catalog:",

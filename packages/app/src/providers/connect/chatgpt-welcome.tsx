@@ -1,7 +1,7 @@
-import { Button } from "@opencode/ui/button"
-import { useDialog } from "@opencode/ui/context/dialog"
-import { Dialog, DialogTitle } from "@opencode/ui/dialog"
-import { ProviderIcon } from "@opencode/ui/provider-icon"
+import { Button } from "@mcode/ui/button"
+import { useDialog } from "@mcode/ui/context/dialog"
+import { Dialog, DialogTitle } from "@mcode/ui/dialog"
+import { ProviderIcon } from "@mcode/ui/provider-icon"
 import { useLanguage } from "@/runtime/i18n/language"
 import { ExternalLink } from "@/runtime/platform/external-link"
 

@@ -1,6 +1,6 @@
 import { Effect } from "effect"
-import { AI, ai } from "@opencode/ai/effect"
-import { openai } from "@opencode/ai/providers"
+import { AI, ai } from "@mcode/ai/effect"
+import { openai } from "@mcode/ai/providers"
 
 // #region image-jobs
 const model = openai().image("gpt-image-2")

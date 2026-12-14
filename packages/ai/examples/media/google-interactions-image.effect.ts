@@ -1,6 +1,6 @@
 import { Effect } from "effect"
-import { AI, ai } from "@opencode/ai/effect"
-import { google } from "@opencode/ai/providers"
+import { AI, ai } from "@mcode/ai/effect"
+import { google } from "@mcode/ai/providers"
 
 // #region google-interactions-image
 const model = google().image("gemini-nano-banana-3", { api: "interactions-images" })

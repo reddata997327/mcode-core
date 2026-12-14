@@ -1,5 +1,5 @@
-import { WorkspaceProvider } from "@opencode/core/workspace/provider"
-import { Workspace } from "@opencode/schema/workspace"
+import { WorkspaceProvider } from "@mcode/core/workspace/provider"
+import { Workspace } from "@mcode/schema/workspace"
 
 export const Binding = Workspace.Binding
 export type Binding = Workspace.Binding

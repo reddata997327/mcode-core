@@ -1,22 +1,22 @@
 import { describe, expect } from "bun:test"
-import { ChatCompletions } from "@opencode/ai/apis"
+import { ChatCompletions } from "@mcode/ai/apis"
 import { Effect, Fiber, Layer, Ref, Stream } from "effect"
-import { Integration } from "@opencode/core/integration"
-import { Credential } from "@opencode/core/credential"
-import { Database } from "@opencode/core/database/database"
-import { AppNodeBuilder } from "@opencode/core/effect/app-node-builder"
-import { LayerNode } from "@opencode/util/effect/layer-node"
-import { Bus } from "@opencode/core/bus"
-import { Location } from "@opencode/core/location"
-import { Model } from "@opencode/core/model"
-import { ModelResolver } from "@opencode/core/model-resolver"
-import { Provider } from "@opencode/core/provider"
-import { ProjectTable } from "@opencode/core/project/sql"
-import { AbsolutePath } from "@opencode/core/schema"
-import { SessionTable } from "@opencode/core/session/sql"
-import { Project } from "@opencode/schema/project"
-import { Session } from "@opencode/schema/session"
-import { Money } from "@opencode/schema/money"
+import { Integration } from "@mcode/core/integration"
+import { Credential } from "@mcode/core/credential"
+import { Database } from "@mcode/core/database/database"
+import { AppNodeBuilder } from "@mcode/core/effect/app-node-builder"
+import { LayerNode } from "@mcode/util/effect/layer-node"
+import { Bus } from "@mcode/core/bus"
+import { Location } from "@mcode/core/location"
+import { Model } from "@mcode/core/model"
+import { ModelResolver } from "@mcode/core/model-resolver"
+import { Provider } from "@mcode/core/provider"
+import { ProjectTable } from "@mcode/core/project/sql"
+import { AbsolutePath } from "@mcode/core/schema"
+import { SessionTable } from "@mcode/core/session/sql"
+import { Project } from "@mcode/schema/project"
+import { Session } from "@mcode/schema/session"
+import { Money } from "@mcode/schema/money"
 import { withEnv } from "./fixture/env"
 import { location } from "./fixture/location"
 import { testEffect } from "./lib/effect"
@@ -48,7 +48,7 @@ describe("Provider and Model", () => {
         yield* providers.transform((editor) => editor.update(providerID, () => {}))
         yield* models.transform((editor) =>
           editor.update(providerID, modelID, (model) => {
-            model.package = path === "aisdk" ? Provider.aisdk("@ai-sdk/fixture") : "@opencode/ai/providers/openai"
+            model.package = path === "aisdk" ? Provider.aisdk("@ai-sdk/fixture") : "@mcode/ai/providers/openai"
             model.settings = {
               apiKey: path === "empty-key" ? "" : "fixture-key",
               baseURL: "https://fixture.example/v1",
@@ -470,12 +470,12 @@ describe("Provider and Model", () => {
       })
 
       expect(required(yield* providers.get(providerID))).toMatchObject({
-        package: "@opencode/ai/providers/amazon-bedrock",
+        package: "@mcode/ai/providers/amazon-bedrock",
         settings: { region: "us-east-1" },
         body: { tag: "provider" },
       })
       const model = required(yield* models.get(providerID, modelID))
-      expect(model.package).toBe("@opencode/ai/providers/amazon-bedrock")
+      expect(model.package).toBe("@mcode/ai/providers/amazon-bedrock")
       expect(model.settings).not.toHaveProperty("reasoningConfig")
       expect(model.body).toMatchObject({
         additionalModelRequestFields: { thinking: { type: "adaptive" }, output_config: { effort: "high" } },

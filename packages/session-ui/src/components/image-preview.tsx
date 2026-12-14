@@ -1,6 +1,6 @@
-import { useDialog } from "@opencode/ui/context/dialog"
-import { useI18n } from "@opencode/ui/context/i18n"
-import { ImagePreview } from "@opencode/ui/image-preview"
+import { useDialog } from "@mcode/ui/context/dialog"
+import { useI18n } from "@mcode/ui/context/i18n"
+import { ImagePreview } from "@mcode/ui/image-preview"
 import { createMemo, createSignal } from "solid-js"
 
 // Marks an element that opens a preview: the image itself, or a tile that holds one.

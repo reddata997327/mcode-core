@@ -1,6 +1,6 @@
 import { Effect } from "effect"
-import { AI, ai, isContextOverflow, isRetryable } from "@opencode/ai/effect"
-import { openai } from "@opencode/ai/providers"
+import { AI, ai, isContextOverflow, isRetryable } from "@mcode/ai/effect"
+import { openai } from "@mcode/ai/providers"
 
 // #region reasons
 // `Effect.catchReason` and `Effect.catchReasons` handle reasons by tag.

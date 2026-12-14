@@ -1,8 +1,8 @@
 export * as CodeModeTool from "./tool.js"
 
 import { isDeepStrictEqual } from "node:util"
-import { ToolFailure, type ToolDefinition } from "@opencode/ai/effect"
-import { CodeMode, Namespace, Tool } from "@opencode/codemode"
+import { ToolFailure, type ToolDefinition } from "@mcode/ai/effect"
+import { CodeMode, Namespace, Tool } from "@mcode/codemode"
 import type {
   Content,
   Context as ToolContext,
@@ -11,9 +11,9 @@ import type {
   Metadata,
   Namespace as ToolNamespace,
   Result,
-} from "@opencode/schema/tool"
-import { Identifier } from "@opencode/schema/identifier"
-import { TextBoundary } from "@opencode/util/text-boundary"
+} from "@mcode/schema/tool"
+import { Identifier } from "@mcode/schema/identifier"
+import { TextBoundary } from "@mcode/util/text-boundary"
 import {
   CallID,
   durable as durableExecute,
@@ -21,7 +21,7 @@ import {
   durablePhases,
   Error as ToolError,
   isIdempotent,
-} from "@opencode/schema/tool"
+} from "@mcode/schema/tool"
 import { Clock, Context, Deferred, Duration, Effect, Exit, Fiber, Option, Ref, Schema, Scope, Semaphore } from "effect"
 import { App } from "../app.js"
 import type { SessionSchema } from "../session/schema.js"
@@ -137,16 +137,16 @@ class Run extends Context.Service<
     readonly hooks: CodeMode.Hooks
     readonly offers: (id: string) => boolean
   }
->()("@opencode/CodeModeTool/Run") {}
+>()("@mcode/CodeModeTool/Run") {}
 
 /** The `execute` call a script's tool calls run under. */
-export const Parent = Context.Reference<CallID | undefined>("@opencode/CodeModeTool/Parent", {
+export const Parent = Context.Reference<CallID | undefined>("@mcode/CodeModeTool/Parent", {
   defaultValue: () => undefined,
 })
 
 /** Per-execution override for offered direct tools (e.g. post-hook `input.definitions`). */
 export const DirectOffers = Context.Reference<((id: string) => boolean) | undefined>(
-  "@opencode/CodeModeTool/DirectOffers",
+  "@mcode/CodeModeTool/DirectOffers",
   { defaultValue: () => undefined },
 )
 

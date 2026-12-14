@@ -1,7 +1,7 @@
 export * as CodeModeBun from "./bun.js"
 
-import { Extension, Host } from "@opencode/codemode"
-import { Glob } from "@opencode/util/glob"
+import { Extension, Host } from "@mcode/codemode"
+import { Glob } from "@mcode/util/glob"
 import { isUtf8 } from "buffer"
 import { Context, Effect, Option } from "effect"
 import { constants } from "os"

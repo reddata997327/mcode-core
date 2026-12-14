@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test"
-import { ChatCompletions } from "@opencode/ai/apis"
+import { ChatCompletions } from "@mcode/ai/apis"
 import {
   AIError,
   Api,
@@ -11,7 +11,7 @@ import {
   ToolResultPart,
   ToolResultValue,
   type LLMRequest,
-} from "@opencode/ai"
+} from "@mcode/ai"
 import { sseEvents } from "./lib/sse.js"
 
 const custom = (stream: Api.StreamFunction) =>

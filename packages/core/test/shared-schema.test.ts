@@ -1,32 +1,32 @@
 import { expect, test } from "bun:test"
 import { Schema } from "effect"
-import { Agent } from "@opencode/core/agent"
-import { Session } from "@opencode/core/session"
-import { SessionStore } from "@opencode/core/session/store"
-import { Location } from "@opencode/schema/location"
-import { Model } from "@opencode/schema/model"
-import { Provider } from "@opencode/schema/provider"
-import { Project } from "@opencode/schema/project"
-import { Worktree } from "@opencode/schema/worktree"
-import { Prompt } from "@opencode/schema/prompt"
-import { SessionInbox } from "@opencode/schema/session-inbox"
-import { SessionMessage } from "@opencode/schema/session-message"
-import { Workspace } from "@opencode/schema/workspace"
-import { Command } from "@opencode/schema/command"
-import { Connection } from "@opencode/schema/connection"
-import { Credential } from "@opencode/schema/credential"
-import { FileSystem } from "@opencode/schema/filesystem"
-import { Integration } from "@opencode/schema/integration"
-import { LLM } from "@opencode/schema/llm"
-import { Permission } from "@opencode/schema/permission"
-import { Pty } from "@opencode/schema/pty"
-import { Reference } from "@opencode/schema/reference"
-import { Skill } from "@opencode/schema/skill"
-import { AbsolutePath, optional, statics } from "@opencode/schema/schema"
+import { Agent } from "@mcode/core/agent"
+import { Session } from "@mcode/core/session"
+import { SessionStore } from "@mcode/core/session/store"
+import { Location } from "@mcode/schema/location"
+import { Model } from "@mcode/schema/model"
+import { Provider } from "@mcode/schema/provider"
+import { Project } from "@mcode/schema/project"
+import { Worktree } from "@mcode/schema/worktree"
+import { Prompt } from "@mcode/schema/prompt"
+import { SessionInbox } from "@mcode/schema/session-inbox"
+import { SessionMessage } from "@mcode/schema/session-message"
+import { Workspace } from "@mcode/schema/workspace"
+import { Command } from "@mcode/schema/command"
+import { Connection } from "@mcode/schema/connection"
+import { Credential } from "@mcode/schema/credential"
+import { FileSystem } from "@mcode/schema/filesystem"
+import { Integration } from "@mcode/schema/integration"
+import { LLM } from "@mcode/schema/llm"
+import { Permission } from "@mcode/schema/permission"
+import { Pty } from "@mcode/schema/pty"
+import { Reference } from "@mcode/schema/reference"
+import { Skill } from "@mcode/schema/skill"
+import { AbsolutePath, optional, statics } from "@mcode/schema/schema"
 
 test("Core reuses the canonical shared schemas", async () => {
-  const schemaAgent = await import("@opencode/schema/agent")
-  const schemaSession = await import("@opencode/schema/session")
+  const schemaAgent = await import("@mcode/schema/agent")
+  const schemaSession = await import("@mcode/schema/session")
   const [
     coreCommand,
     coreConnection,
@@ -48,25 +48,25 @@ test("Core reuses the canonical shared schemas", async () => {
     coreSchema,
     coreWorkspace,
   ] = await Promise.all([
-    import("@opencode/core/command"),
-    import("@opencode/core/integration/connection"),
-    import("@opencode/core/credential"),
-    import("@opencode/core/filesystem"),
-    import("@opencode/core/integration"),
-    import("@opencode/core/location"),
-    import("@opencode/ai/effect"),
-    import("@opencode/core/model"),
-    import("@opencode/core/permission"),
-    import("@opencode/core/worktree"),
-    import("@opencode/core/pty"),
-    import("@opencode/core/project/schema"),
-    import("@opencode/core/provider"),
-    import("@opencode/core/reference"),
-    import("@opencode/core/session/inbox"),
-    import("@opencode/core/session/message"),
-    import("@opencode/core/skill"),
-    import("@opencode/core/schema"),
-    import("@opencode/core/workspace"),
+    import("@mcode/core/command"),
+    import("@mcode/core/integration/connection"),
+    import("@mcode/core/credential"),
+    import("@mcode/core/filesystem"),
+    import("@mcode/core/integration"),
+    import("@mcode/core/location"),
+    import("@mcode/ai/effect"),
+    import("@mcode/core/model"),
+    import("@mcode/core/permission"),
+    import("@mcode/core/worktree"),
+    import("@mcode/core/pty"),
+    import("@mcode/core/project/schema"),
+    import("@mcode/core/provider"),
+    import("@mcode/core/reference"),
+    import("@mcode/core/session/inbox"),
+    import("@mcode/core/session/message"),
+    import("@mcode/core/skill"),
+    import("@mcode/core/schema"),
+    import("@mcode/core/workspace"),
   ])
 
   const schemas = [

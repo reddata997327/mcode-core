@@ -1,4 +1,4 @@
-import type { NavMenusOptions } from "@opencode/nav-menus"
+import type { NavMenusOptions } from "@mcode/nav-menus"
 
 const events = "contextmenu keydown pointerdown pointerup pointercancel".split(" ")
 
@@ -31,7 +31,7 @@ export function navMenusOnIntent(options: NavMenusOptions) {
     const hint = event.type === "pointerdown" && (event as PointerEvent).pointerType === "touch"
     if (!opens && !hint) return
     early = replay ? [event] : []
-    void import("@opencode/nav-menus").then(
+    void import("@mcode/nav-menus").then(
       (module) => {
         if (stopped) return
         listen(false)

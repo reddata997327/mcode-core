@@ -1,5 +1,5 @@
-import type { SessionMessageAssistantTool } from "@opencode/client/promise"
-import { useI18n } from "@opencode/ui/context/i18n"
+import type { SessionMessageAssistantTool } from "@mcode/client/promise"
+import { useI18n } from "@mcode/ui/context/i18n"
 import { createMemo, Match, Show, splitProps, Switch, type Component } from "solid-js"
 import { Dynamic } from "solid-js/web"
 import { GenericTool } from "../../components/basic-tool"

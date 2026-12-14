@@ -1,22 +1,22 @@
 import { describe, expect } from "bun:test"
-import { AI, AIError, HttpContext } from "@opencode/ai/effect"
-import { AIHttpClient } from "@opencode/core/effect/app-node-platform"
-import { ChatCompletions } from "@opencode/ai/apis"
-import { assemblyai } from "@opencode/ai/providers/assemblyai"
-import { TestLLM } from "@opencode/ai/testing"
-import { AISDK } from "@opencode/core/aisdk"
-import { App } from "@opencode/core/app"
-import { Credential } from "@opencode/core/credential"
-import { Generate } from "@opencode/core/generate"
-import { Integration } from "@opencode/core/integration"
-import { IntegrationConnection } from "@opencode/core/integration/connection"
-import { ModelResolver } from "@opencode/core/model-resolver"
-import { ModelsDev } from "@opencode/core/models-dev"
-import { ID, Info, Model, Ref, VariantID } from "@opencode/core/model"
-import { Provider } from "@opencode/core/provider"
-import { Variant } from "@opencode/core/variant"
-import { Money } from "@opencode/schema/money"
-import { Npm } from "@opencode/util/npm"
+import { AI, AIError, HttpContext } from "@mcode/ai/effect"
+import { AIHttpClient } from "@mcode/core/effect/app-node-platform"
+import { ChatCompletions } from "@mcode/ai/apis"
+import { assemblyai } from "@mcode/ai/providers/assemblyai"
+import { TestLLM } from "@mcode/ai/testing"
+import { AISDK } from "@mcode/core/aisdk"
+import { App } from "@mcode/core/app"
+import { Credential } from "@mcode/core/credential"
+import { Generate } from "@mcode/core/generate"
+import { Integration } from "@mcode/core/integration"
+import { IntegrationConnection } from "@mcode/core/integration/connection"
+import { ModelResolver } from "@mcode/core/model-resolver"
+import { ModelsDev } from "@mcode/core/models-dev"
+import { ID, Info, Model, Ref, VariantID } from "@mcode/core/model"
+import { Provider } from "@mcode/core/provider"
+import { Variant } from "@mcode/core/variant"
+import { Money } from "@mcode/schema/money"
+import { Npm } from "@mcode/util/npm"
 import { Deferred, Effect, Exit, Fiber, Layer, Stream } from "effect"
 import { TestClock } from "effect/testing"
 import { FetchHttpClient, HttpClient, HttpClientResponse } from "effect/http"
@@ -284,48 +284,48 @@ describe("image and decision generation", () => {
     Info.make({
       ...Info.default(Provider.ID.openai, ID.make("gpt-image-1-mini")),
       type: "image",
-      package: "@opencode/ai/providers/openai/images",
+      package: "@mcode/ai/providers/openai/images",
     }),
     Info.make({
       ...Info.default(Provider.ID.opencode, ID.make("gpt-image-2.5-sunburst")),
       type: "image",
-      package: "@opencode/ai/providers/openai/images",
+      package: "@mcode/ai/providers/openai/images",
     }),
     Info.make({
       ...Info.default(Provider.ID.make("zai"), ID.make("glm-image")),
       type: "image",
-      package: "@opencode/ai/providers/zai/images",
+      package: "@mcode/ai/providers/zai/images",
     }),
     Info.make({
       ...Info.default(Provider.ID.openai, ID.make("gpt-5")),
-      package: "@opencode/ai/providers/openai/responses",
+      package: "@mcode/ai/providers/openai/responses",
     }),
     Info.make({
       ...Info.default(Provider.ID.make("openrouter"), ID.make("typesafe/jev-1.13")),
       type: "decision",
-      package: "@opencode/ai/providers/openrouter/decisions",
+      package: "@mcode/ai/providers/openrouter/decisions",
     }),
     Info.make({
       ...Info.default(Provider.ID.opencode, ID.make("eleven-v4-turbo")),
       type: "speech",
-      package: "@opencode/ai/providers/opencode/speech",
+      package: "@mcode/ai/providers/opencode/speech",
     }),
     Info.make({
       ...Info.default(Provider.ID.make("lmstudio"), ID.make("openjev")),
       type: "decision",
-      package: "@opencode/ai/providers/openai-compatible/decisions",
+      package: "@mcode/ai/providers/openai-compatible/decisions",
     }),
     // Console names the transcription protocol and the host's URL rather than a provider package.
     Info.make({
       ...Info.default(Provider.ID.opencode, ID.make("grok-voice-transcribe-2.0")),
       type: "transcription",
-      package: "@opencode/ai/protocols/openai-transcription",
+      package: "@mcode/ai/protocols/openai-transcription",
       settings: { baseURL: "https://opencode.ai/inference/openai/v1" },
     }),
     Info.make({
       ...Info.default(Provider.ID.make("greenpt"), ID.make("green-s")),
       type: "transcription",
-      package: "@opencode/ai/protocols/deepgram-transcription",
+      package: "@mcode/ai/protocols/deepgram-transcription",
       settings: { baseURL: "https://api.greenpt.ai" },
     }),
   ].concat(
@@ -334,7 +334,7 @@ describe("image and decision generation", () => {
       const gemini = Info.make({
         ...Info.default(Provider.ID.make("google"), ID.make("gemini-3.1-flash-image")),
         type: "image",
-        package: "@opencode/ai/providers/google/images",
+        package: "@mcode/ai/providers/google/images",
       })
       return [{ ...gemini, variants: Variant.resolve(gemini, Variant.supports({ supported: true, effort: ["high"] })) }]
     })(),
@@ -844,12 +844,12 @@ describe("queued image retry safety", () => {
     Info.make({
       ...Info.default(Provider.ID.make("google"), ID.make("gemini-nano-banana-3")),
       type: "image",
-      package: "@opencode/ai/providers/google/interactions-images",
+      package: "@mcode/ai/providers/google/interactions-images",
     }),
     Info.make({
       ...Info.default(Provider.ID.openai, ID.make("gpt-image-1-mini")),
       type: "image",
-      package: "@opencode/ai/providers/openai/images",
+      package: "@mcode/ai/providers/openai/images",
     }),
   ]
   const providers = Layer.mock(Provider.Service, {
@@ -978,7 +978,7 @@ describe("queued transcription retry safety", () => {
     Info.make({
       ...Info.default(Provider.ID.opencode, ID.make("grok-voice-transcribe-2.0")),
       type: "transcription",
-      package: "@opencode/ai/protocols/openai-transcription",
+      package: "@mcode/ai/protocols/openai-transcription",
       settings: { baseURL: "https://opencode.ai/inference/openai/v1" },
     }),
   ]
@@ -1132,7 +1132,7 @@ function decisionCatalog() {
     api: {
       systemone: {
         base_url: "https://api.typesafe.ai/v1",
-        sdk: { opencodeai: "@opencode/ai/providers/typesafe-ai/decisions" },
+        sdk: { opencodeai: "@mcode/ai/providers/typesafe-ai/decisions" },
         ...(compatibility ? { compatibility } : {}),
       },
     },
@@ -1155,7 +1155,7 @@ function decisionCatalog() {
               api: {
                 "gemini-decisions": {
                   base_url: "https://gemini.test/v1beta",
-                  sdk: { opencodeai: "@opencode/ai/providers/google/decisions" },
+                  sdk: { opencodeai: "@mcode/ai/providers/google/decisions" },
                 },
               },
             },

@@ -91,9 +91,9 @@ export const modules: Record<string, Record<string, unknown>> = {
     InputRenderable,
     isRenderable: (value: unknown) => value instanceof render.VNode,
   }),
-  "@opencode/plugin/tui": plugin,
-  "@opencode/plugin/rpc": { Rpc },
-  "@opencode/plugin/effect": {
+  "@mcode/plugin/tui": plugin,
+  "@mcode/plugin/rpc": { Rpc },
+  "@mcode/plugin/effect": {
     Rpc,
     ...Object.fromEntries(
       [

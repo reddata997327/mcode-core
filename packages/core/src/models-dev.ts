@@ -1,17 +1,17 @@
 import { Cause, Clock, Context, Duration, Effect, Layer, Option, Result, Schedule, Schema, Semaphore } from "effect"
 import { HttpClient, HttpClientError, HttpClientRequest, HttpClientResponse } from "effect/http"
-import { ConfigProvider } from "@opencode/schema/config/provider"
-import { MaxTokensField, MediaInput } from "@opencode/schema/model-compatibility"
-import { ModelsDev } from "@opencode/schema/models-dev"
-import { Money } from "@opencode/schema/money"
-import { FreeformFormat } from "@opencode/schema/tool"
+import { ConfigProvider } from "@mcode/schema/config/provider"
+import { MaxTokensField, MediaInput } from "@mcode/schema/model-compatibility"
+import { ModelsDev } from "@mcode/schema/models-dev"
+import { Money } from "@mcode/schema/money"
+import { FreeformFormat } from "@mcode/schema/tool"
 import { App } from "./app.js"
-import { bytesToBase64 } from "@opencode/util/base64"
-import { Hash } from "@opencode/util/hash"
-import { FSUtil } from "@opencode/util/fs-util"
+import { bytesToBase64 } from "@mcode/util/base64"
+import { Hash } from "@mcode/util/hash"
+import { FSUtil } from "@mcode/util/fs-util"
 import { Bus } from "./bus.js"
-import { makeGlobalNode } from "@opencode/util/effect/app-node"
-import { httpClient } from "@opencode/util/effect/app-node-platform"
+import { makeGlobalNode } from "@mcode/util/effect/app-node"
+import { httpClient } from "@mcode/util/effect/app-node-platform"
 import { Model } from "./model.js"
 import { AISDKNative } from "./aisdk-native.js"
 import { Provider } from "./provider.js"
@@ -215,25 +215,25 @@ type Route = {
 // These packages build their URL from provider settings (region, resource, account, project…), which
 // only happens when no baseURL is set. The catalog's URL for them is a template or SDK default.
 const INTERACTIONS_IMAGE_PACKAGES = new Set([
-  "@opencode/ai/providers/google/interactions-images",
-  "@opencode/ai/providers/google-vertex/interactions-images",
+  "@mcode/ai/providers/google/interactions-images",
+  "@mcode/ai/providers/google-vertex/interactions-images",
 ])
 
 const BUILDS_OWN_URL = new Set([
-  "@opencode/ai/providers/amazon-bedrock",
-  "@opencode/ai/providers/azure/chat",
-  "@opencode/ai/providers/azure/images",
-  "@opencode/ai/providers/azure/messages",
-  "@opencode/ai/providers/azure/responses",
-  "@opencode/ai/providers/cloudflare-ai-gateway",
-  "@opencode/ai/providers/cloudflare-ai-gateway/decisions",
-  "@opencode/ai/providers/cloudflare-workers-ai",
-  "@opencode/ai/providers/cloudflare-workers-ai/decisions",
-  "@opencode/ai/providers/cloudflare-workers-ai/images",
-  "@opencode/ai/providers/google-vertex/gemini",
-  "@opencode/ai/providers/google-vertex/images",
-  "@opencode/ai/providers/google-vertex/interactions-images",
-  "@opencode/ai/providers/google-vertex/messages",
+  "@mcode/ai/providers/amazon-bedrock",
+  "@mcode/ai/providers/azure/chat",
+  "@mcode/ai/providers/azure/images",
+  "@mcode/ai/providers/azure/messages",
+  "@mcode/ai/providers/azure/responses",
+  "@mcode/ai/providers/cloudflare-ai-gateway",
+  "@mcode/ai/providers/cloudflare-ai-gateway/decisions",
+  "@mcode/ai/providers/cloudflare-workers-ai",
+  "@mcode/ai/providers/cloudflare-workers-ai/decisions",
+  "@mcode/ai/providers/cloudflare-workers-ai/images",
+  "@mcode/ai/providers/google-vertex/gemini",
+  "@mcode/ai/providers/google-vertex/images",
+  "@mcode/ai/providers/google-vertex/interactions-images",
+  "@mcode/ai/providers/google-vertex/messages",
   ...AISDKNative.SAP_AI_CORE_PACKAGES.map(Provider.aisdk),
   "aisdk:watsonx-ai-provider",
 ])
@@ -305,7 +305,7 @@ const normalize = Effect.fnUntraced(function* (catalog: Record<string, unknown>,
         )
         const modes = entries(source.model.experimental?.modes, decodeMode)
         // Each service tier is a model of its own ("gpt-5.5-fast"), marked as a speed of this one. Only the request
-        // code of an @opencode/ai package knows where a tier goes in the request.
+        // code of an @mcode/ai package knows where a tier goes in the request.
         const tiers =
           speeds && !Provider.isAISDK(source.route.package)
             ? [...(source.model.capabilities.service_tier ?? [])].sort((a, b) => tierRank(a) - tierRank(b))
@@ -469,10 +469,10 @@ function route(
   }
 }
 
-// Newer catalogs may name @opencode/ai entrypoints that older builds don't ship, so those count as no package.
+// Newer catalogs may name @mcode/ai entrypoints that older builds don't ship, so those count as no package.
 function loadable(opencodeai: string | undefined, unknown: Set<string>) {
   const name = Provider.packageName(opencodeai)
-  if (!name?.startsWith("@opencode/ai/") || Provider.builtinPackages.has(name)) return opencodeai
+  if (!name?.startsWith("@mcode/ai/") || Provider.builtinPackages.has(name)) return opencodeai
   unknown.add(name)
   return undefined
 }
@@ -491,7 +491,7 @@ function released(date: string) {
   return Number.isFinite(time) ? time : 0
 }
 
-const COMPATIBLE = new Set(["@opencode/ai/providers/openai-compatible", "@opencode/ai/providers/anthropic-compatible"])
+const COMPATIBLE = new Set(["@mcode/ai/providers/openai-compatible", "@mcode/ai/providers/anthropic-compatible"])
 
 const zero = Money.USDPerMillionTokens.zero
 
@@ -828,7 +828,7 @@ function modelInfo(
   }
 }
 
-export { Event } from "@opencode/schema/models-dev"
+export { Event } from "@mcode/schema/models-dev"
 
 export interface Interface {
   /**
@@ -847,7 +847,7 @@ export const Options = Schema.Struct({
 })
 export type Options = typeof Options.Type
 
-export class Service extends Context.Service<Service, Interface>()("@opencode/ModelsDev") {}
+export class Service extends Context.Service<Service, Interface>()("@mcode/ModelsDev") {}
 
 const Catalog = Schema.Record(Schema.String, Schema.Unknown)
 const CatalogJson = Schema.fromJsonString(Catalog)

@@ -5,10 +5,10 @@ import {
   type SecretRequestPending,
   type ToolFileSource,
   type TurnDiffInput,
-} from "@opencode/session-ui/context"
-import type { ExperimentalSecretSetInput } from "@opencode/client/promise"
+} from "@mcode/session-ui/context"
+import type { ExperimentalSecretSetInput } from "@mcode/client/promise"
 import { Option, Schema } from "effect"
-import { MarkdownProvider, type ReadMarkdownImage } from "@opencode/session-ui/context/markdown"
+import { MarkdownProvider, type ReadMarkdownImage } from "@mcode/session-ui/context/markdown"
 import { useNavigate, useParams } from "@solidjs/router"
 import { createEffect, createMemo, createSignal, on, onCleanup, untrack, type ParentProps } from "solid-js"
 import { useProviders } from "@/providers/catalog/providers"
@@ -21,7 +21,7 @@ import { usePlatform } from "@/runtime/platform/platform"
 import { formatServerError, isSessionNotFoundError } from "@/runtime/server/errors"
 import { findSessionTab, useTabs } from "@/shell/tabs/tabs"
 import { readLocalImage } from "@/runtime/server/image"
-import { mediaExperiment, setMediaExperimentEnabled } from "@opencode/session-ui/media/experiment"
+import { mediaExperiment, setMediaExperimentEnabled } from "@mcode/session-ui/media/experiment"
 import { useLanguage } from "@/runtime/i18n/language"
 import { showToast } from "@/shell/notifications/toast"
 import { SessionExportProvider } from "@/session/commands/export-session"

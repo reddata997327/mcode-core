@@ -1,9 +1,9 @@
 export * as OpencodeArtifacts from "./opencode-artifacts.js"
 
 import { createHash } from "node:crypto"
-import type { ArtifactPublishInput } from "@opencode/plugin/effect/artifact"
-import type { Context } from "@opencode/plugin/effect/plugin"
-import { Session } from "@opencode/schema/session"
+import type { ArtifactPublishInput } from "@mcode/plugin/effect/artifact"
+import type { Context } from "@mcode/plugin/effect/plugin"
+import { Session } from "@mcode/schema/session"
 import { Effect, Schema } from "effect"
 import { type HttpClient, HttpClientResponse } from "effect/http"
 import { ConsoleAccess } from "../../console-access.js"

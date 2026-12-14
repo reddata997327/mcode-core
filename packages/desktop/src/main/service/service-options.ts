@@ -2,7 +2,7 @@ export * as ServiceOptions from "./service-options"
 
 import os from "node:os"
 import path from "node:path"
-import type { EnsureOptions } from "@opencode/client/service"
+import type { EnsureOptions } from "@mcode/client/service"
 import { Effect, FileSystem, Option, Schema } from "effect"
 
 const Saved = Schema.Struct({ env: Schema.optional(Schema.Record(Schema.String, Schema.String)) })
